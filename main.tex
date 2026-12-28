@@ -1,0 +1,1992 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in,top=1.00in,bottom=1.05in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{rgb}{0.055,0.115,0.18}
+\usepackage[unicode,colorlinks=true,allcolors=linkink]{hyperref}
+\usepackage{bookmark}
+\hypersetup{
+  allbordercolors=linkink,
+  pdftitle={Limiting absorption and cutoff removal in light-front \unichar{966}\unichar{8308}\unichar{8322} --- Simple two-particle spectrum and Euclidean Haag--Ruelle band equivalence},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Weak positive coupling in 1+1 dimensions on the invariant mass-squared interval [5,7]},
+  pdfkeywords={limiting absorption, light-front quantization, quartic scalar field, scattering, Araki--Haag detectors},
+  bookmarksnumbered=true
+}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Omit the optional trailer identifier, which depends on the build directory.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{comparison}{Translation comparison}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+\title{\LARGE Limiting absorption and cutoff removal in light-front \(\phi^4_2\)\\[.40em]
+       \large Simple two-particle spectrum and Euclidean Haag--Ruelle band equivalence}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. Email: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a weighted limiting absorption principle for the two-particle
+compression of the mass-squared resolvent in light-front \(\phi^4_2\) theory
+in \(1+1\) dimensions. For weak positive coupling \(0<g<g_0\), the
+light mass \(\mu\) satisfies \(2\mu<\sqrt5<\sqrt7<3\mu\).
+On \(5\le H^2-P_{\mathrm{sp}}^2\le 7\) the boundary values are uniformly
+\(1/3\)-Hölder from each side. We keep longitudinal momenta continuous
+and remove the Fock degree cap \(N\) and smooth longitudinal cutoff
+\(\Lambda\) at fixed mass coefficient with weighted operator-norm error at most
+\(C\exp[-c\min(\sqrt N,\sqrt{\log\Lambda})]\).
+On this band the spectrum in each longitudinal fiber is purely absolutely
+continuous with multiplicity one. In the Euclidean vacuum, harmonic
+zero modes give the exact coefficient \(b=1+g c(g)/2\), where \(c(g)\)
+is the reference Wick-square expectation. There is no independent
+zero-mode degree of freedom. The incoming and outgoing Haag--Ruelle
+two-particle maps each exhaust the band. On compact positive longitudinal
+intervals the two-detector limits have jointly dense ranges for each
+time direction. All-energy asymptotic completeness remains open.
+\end{abstract}
+
+\section{The two-particle band}\label{sec:1}
+
+At fixed total longitudinal momentum, the invariant mass of two identical
+particles in one space dimension determines their momenta up to exchange.
+This kinematic fact suggests a single scattering channel. The interacting
+mass operator, however, couples a pair to every higher even degree through
+successive quartic vertices. To establish that the channel exhausts the
+band, one must control the boundary resolvent and determine the rank of
+its spectral density.
+
+Spencer and Zirilli~\cite{SZ} studied scattering and bound states for
+weakly coupled polynomial scalar fields in two spacetime dimensions.
+We use the scattering states of Haag and Ruelle~\mbox{\cite{Haag,Ruelle}}
+and the local detectors of Araki and Haag~\cite{AH}. Dybalski and
+Gérard~\mbox{\cite{DGpair,DGcriterion}} relate detector ranges to scattering
+subspaces and formulate a criterion for asymptotic completeness. Here we establish the
+spectral multiplicity
+first and then compute the detector action in the resulting representation.
+
+The proof uses two features of the light-front variables. Moving both
+external momenta of a finite sequence of interactions controls spectator
+constraints even at small momentum transfer. A commutator identity then
+turns the jump of the reduced inverse into a rank calculation for a bounded
+idempotent. The comparison with the Euclidean vacuum requires a separate
+argument, including the contribution of graphs on which the harmonic
+potential is constant.
+
+\subsection{Mass operator and cutoffs}\label{sec:fibers}
+
+We work in units with reference mass \(1\). Write \(a>0\) for total longitudinal
+momentum, \(d\rho(a)=da/(4\pi a)\), and set
+\[
+ \textstyle \Sigma_n=\{x_i>0,\ \sum x_i=1\},\quad
+ d\nu_n=(4\pi)^{1-n}\delta(1-\sum x_i)\prod_i dx_i/x_i,\quad
+ d_n=\sum_i x_i^{-1}.
+\]
+In degree one the measure is unit point mass. Work on the orthogonal sum of the
+symmetric \(L^2(\nu_n)\), \(n\ge1\), writing \(d=\oplus d_n\). The vacuum is separate.
+The mass squared \(K\) is independent of \(a\). In the direct integral with measure
+\(d\rho(a)\) the energy and spatial momentum satisfy
+\[
+ H=a+\frac{K}{4a},\qquad P_{\mathrm{sp}}=a-\frac{K}{4a},\qquad
+ H^2-P_{\mathrm{sp}}^2=K.
+\]
+We apply these conventions to both the regulated and the uncut operators.
+
+For the quartic interaction, take \(s\) spectator slots \(y\), \(r\) input and \(l\)
+output active slots, where \(1\le r,l\le3\) and \(r+l=4\). Let \(p=1-\sum y_i\). Use
+\(d\nu_{s+1}(y,p)\) for the outer integral. The contribution to \(V(u,v)\) for each
+choice of \(l,r,s\) is
+\begin{equation}\label{eq:interaction}
+ \frac{\sqrt{(s+l)!(s+r)!}}{s!\,l!\,r!}
+ \int\frac{d\nu_{s+1}(y,p)}p
+ \left(\int \overline{u_{s+l}(y,p\alpha)}\,d\nu_l(\alpha)\right)
+ \left(\int v_{s+r}(y,p\beta)\,d\nu_r(\beta)\right).
+\end{equation}
+All slots are labelled inside these integrals. Symmetry is already counted by the
+coefficient. In particular the direct two-body contact has coefficient \(1/2\).
+
+Let \(N\in\{2,3,\ldots\}\cup\{\infty\}\) and \(\Lambda\in[1,\infty]\). Choose a fixed
+nonnegative nonincreasing Gevrey-2 cutoff \(\chi\le1\), equal to one on \([0,1]\) and
+zero on \([2,\infty)\),
+with \(\sup|\chi^{(j)}|\le C^{j+1}(j!)^2\). For instance, integrate the normalized bump
+\(\exp(-1/[(t-1)(2-t)])\) on \((1,2)\) from the argument to 2, extending by constants.
+The derivative estimate follows by Cauchy's inequality on circles of radius a small
+multiple of the distance \(h\) to the nearer endpoint and maximizing \(h^{-j}e^{-c/h}\).
+Write
+\begin{equation}\label{eq:operator}
+ L=1_{\{n\le N\}}\chi(d/\Lambda),\qquad
+ K_L=b d+g L V L,\quad 99/100\le b\le101/100.
+\end{equation}
+We close the full semibounded form (2) on finite-degree smooth compact interior tests.
+The kinetic term \(b d\) is part of this construction throughout. We prove closability
+in Section~\ref{sec:2}. An infinite cutoff sets the corresponding factor in \(L\) equal
+to one. The omitted space keeps its free kinetic operator. This extension specifies
+exactly what is compared at different cutoffs. The smooth longitudinal factor depends on
+the total kinetic sum \(d\), including all spectators, and acts on both sides of each
+vertex. Relative momenta remain continuous.
+
+\subsection{Weighted limiting absorption and spectral multiplicity}\label{sec:statement}
+
+Let \(P\) be the two-slot projection in even parity, \(Q\) the even degrees \(\ge4\).
+Put \(D=d_2=1/[x(1-x)]\) on \(P\). Use the interval \(I=[5,7]\) of \emph{squared}
+masses. On the labelled pair let \(\phi_t\) be the flow of \(v(x)=x(1-x)(2x-1)\). Use
+the unitary pullback
+\begin{equation}\label{eq:flow}
+ e^{-itA}f(x)=\left(\frac{D(\phi_t x)\phi'_t(x)}{D(x)}\right)^{1/2} f(\phi_t x),
+ \qquad W=(1+A^2)^{-1/2}.
+\end{equation}
+It preserves exchange symmetry. We use \(i[B,A]\) for the derivative of \(e^{-itA}B
+e^{itA}\). A \(C^j(A)\) bound below controls operator-norm derivatives through \(j\). In
+a coordinate straightening the flow on the half interval, \(W\) is the usual order-one
+Sobolev smoothing, equivalently a position weight in its Fourier variable.
+
+\begin{theorem}\label{thm:band}
+There are \(g_0,\eta_0,c,C>0\) independent of \(N,\Lambda,b\) such that for \(0<g<g_0\)
+the following statements hold. All estimates also hold in the uncut problem \(L=1\).
+
+\begin{enumerate}[label=\arabic*.,leftmargin=1.75em,topsep=4pt,itemsep=5pt]
+\item \(K_L\ge 0.96d\). The lowest squared mass \(\mu_L^2\in[0.96,1.01]\) is a simple
+eigenvalue in the odd fiber. No odd spectrum meets \(I\), and \(\sqrt
+I\Subset(2\mu_L,3\mu_L)\).
+\item In a fixed complex neighborhood of \(I\) the high-space self-energy
+\begin{equation}\label{eq:selfenergy}
+ T_L(z)=D^{-1/2}PK_LQ(QK_LQ-z)^{-1}QK_LP D^{-1/2}
+\end{equation}
+is holomorphic with \(C^j(A)\) norm at most \(C_jg^2\) for every fixed \(j\). Products
+in~\eqref{eq:selfenergy} use form duality. With
+\[
+ B_L(z)=b-zD^{-1}+gD^{-1/2}PLVLPD^{-1/2}-T_L(z),
+\]
+the weighted inverse satisfies
+\begin{equation}\label{eq:lap}
+ \sup_{E\in I,\ 0<|\eta|\le\eta_0}\|W B_L(E+i\eta)^{-1} W\|\le C.
+\end{equation}
+It extends in operator norm to both closed half strips, separately Hölder of exponent
+\(1/3\), with uniform constant. Thus the weighted compressed resolvent
+\begin{equation}\label{eq:compression}
+ \mathcal R_L(z)=W P(K_L-z)^{-1}P W
+       = W D^{-1/2}B_L(z)^{-1}D^{-1/2}W
+\end{equation}
+has the same properties. The two estimates use different weights.
+\item Put \(r_L=\min(\sqrt N,\sqrt{\log\Lambda})\). For fixed \(b,g\),
+\begin{equation}\label{eq:cutoff}
+ \begin{split}
+ \|D^{-1/2}(T_L-T_1)(z)D^{-1/2}\|&\le C g^2 e^{-c r_L},\\
+ \sup_{E\in I,\ 0\le\pm\eta\le\eta_0}
+   \|\mathcal R_L(E+i\eta)-\mathcal R_1(E+i\eta)\|&\le C e^{-c r_L}.
+ \end{split}
+\end{equation}
+Here the subscript 1 denotes the uncut multiplier \(L=1\). The first estimate holds in a
+complex neighborhood. The constant \(c\) in the exponent may decrease from line to line. If
+\(b_L\to b\) there is an additional \(C g^2|b_L-b|\) in the first bound and
+\(C|b_L-b|^{1/7}\) in the second.
+\item The fiber on \(I\) has purely absolutely continuous spectrum, of multiplicity
+exactly one with Lebesgue measure class. There is no singular mass at either endpoint.
+\end{enumerate}
+\end{theorem}
+
+Appendix~\ref{sec:A} supplies the stability estimate for Theorem~\ref{thm:band} and
+bounds the scalar \(c(g)\) defined by \(\mathbb E_g[{:X^2:}_1(h)]=c(g)\int h\) in the
+infinite-volume Euclidean vacuum. Since \(c(g)=O(g)\), we may choose \(b=1+g c(g)/2\)
+in~\eqref{eq:operator} after decreasing \(g_0\). The proof
+of~\eqref{eq:selfenergy}--\eqref{eq:cutoff} is independent of the unitary comparison in
+Appendix~\ref{sec:B}.
+
+\begin{corollary}[Euclidean Haag--Ruelle band equivalence]\label{cor:band}
+Consider the infinite-volume reflection space \(\mathcal H\) of Appendix~\ref{sec:A}
+with interaction
+\(g{:X^4:}_1/24\), \(0<g<g_0\), and let \(\mu\) be the uncut light mass at \(b=1+g
+c(g)/2\). After a common decrease of \(g_0\), the incoming and outgoing two-particle
+Haag--Ruelle maps each take the free pair band unitarily onto
+\[
+ \mathbf{1}_{[5,7]}(H^2-P_{\mathrm{sp}}^2)\mathcal H,\qquad
+ 2\mu<\sqrt5<\sqrt7<3\mu .
+\]
+For each sign of time the products of detectors in~\eqref{eq:detectors} have strong
+limits on every compact interval of positive total longitudinal momentum in the band.
+The closed linear span of their ranges is the entire corresponding subspace.
+\end{corollary}
+
+Section~\ref{sec:7} explains how simple spectrum gives the range identity.
+Appendices~\ref{sec:B} and~\ref{sec:C} establish the translation comparison, construct
+the wave maps and prove the detector assertion. The equivalence concerns the uncut
+vacuum. All-energy asymptotic completeness remains open.
+
+\section{Form estimates and the high-degree tail}\label{sec:2}
+
+Grouping coordinates into their totals and their fractions disintegrates \(\nu_n\) into
+the measure of the totals times the internal measures. This follows directly by taking a
+sum as the radial variable in each product of logarithmic differentials. At fixed active
+total \(p\) the active kinetic sum is \(t=d_r/p\). Cauchy--Schwarz on each side
+of~\eqref{eq:interaction} costs the integral \(\int d\nu_r/d_r\). Even with an extra
+\(d_r^{1/2}\) in the numerator this is finite. For two slots the latter integral is a
+constant times \(\int_0^1 [x(1-x)]^{-1/2}dx\). For three slots, on the patch where
+\(z=1-x-y\) is largest, the integrand in \(dx\,dy\) is bounded by
+\[
+ C\,(x^{-1/2}+y^{-1/2})/(x+y).
+\]
+Use \(x+y\) and \(x/(x+y)\) to integrate it. The one-slot integral is one. By symmetry
+the active kinetic energy on the input side is \(r/(s+r)\) times the whole kinetic
+energy, and likewise on the output. The coefficient in~\eqref{eq:interaction} therefore
+gives
+\begin{equation}\label{eq:block}
+ \|d_m^{-1/2} V_{mn} d_n^{-1/2}\|\le C(1+n),\quad m=n,n\pm2.
+\end{equation}
+This holds for the positive integral kernels on absolute values, also with either ratio
+\((d_m/d_n)^{1/4}\) or its inverse inside the integral. Indeed
+\(d_m/d_n\le\max(1,t'/t)\le pt'\) with the same spectators and output active energy
+\(t'\).
+
+Appendix~\ref{sec:A} proves \(V\ge-C_* d\) on the stated core with one finite constant
+for all degrees. Thus \(L V L\ge-C_*d\). Choose \(g_0\) initially so \(g_0 C_*<0.03\).
+The full positive form \(q=K_L\) is closable. A form-Cauchy sequence tending to zero in
+the Hilbert norm tends to zero in the \(d^{1/2}\) norm. Its pairing in \(q\) against
+every core vector tends to zero by~\eqref{eq:block} and the finite bandwidth in degree.
+Density in the abstract completion gives zero there as well. The closure contains all
+finite-sector vectors of finite kinetic energy. We will use
+\begin{equation}\label{eq:form}
+ 0.96 d[u]\le q[u],\qquad q[u]\le C\int (1+n)d\,|u|^2
+\end{equation}
+where the right inequality holds whenever its right side is finite, by approximation.
+Integrals over configurations include the sum over degrees.
+
+Since \(d_n\ge n^2\), the odd restriction orthogonal to degree one is bounded below by
+\(8.64\). The one-slot trial has energy \(b\), and the even minimum is at least
+\(3.84\). The spectral theorem or min-max gives part~1, including simplicity. We may
+use, for example, the open disk \(\mathcal U=\{|z-6|<2\}\) for the high inverse. On the
+high space \(\Re(q-z)\ge c_0 q\) there. A source in degree four bounded in the kinetic
+dual thus gives a unique solution of uniformly bounded form norm by coercive inversion.
+Equation~\eqref{eq:block} gives \eqref{eq:selfenergy} in operator norm with cost \(C
+g^2\). The Schur identity \eqref{eq:compression} follows by solving the high equation
+first. In particular the low equation is a bounded form on the kinetic coordinates
+\(D^{1/2}u\). Invertibility there for nonreal \(z\) also follows from the bounded
+inverse of the full form from the form domain to its dual, by the spectral theorem for
+\(q\).
+
+Here and below put
+\[
+ f=(1+n+\log d)^{1/2},\qquad M_h=\exp(\theta\min(f,h)).
+\]
+For small fixed \(\theta>0\) the following estimate is uniform in both cutoffs and the
+clipping height \(h\),
+\begin{equation}\label{eq:clipped}
+ |q[M_hu]-\Re q(M_h^2u,u)|\le Cg\theta^2 d[M_hu].
+\end{equation}
+Indeed each interaction gets the factor \(-\tfrac12(M_h'-M_h)^2\) after symmetrizing.
+Divided by \(M_h'M_h\) its absolute value is bounded by
+\[
+ \frac{C\theta^2}{1+n}
+ \left((d'/d)^{1/4}+(d/d')^{1/4}\right).
+\]
+Use \(|f'-f|\le C(2+|\log(d'/d)|)/\sqrt{1+n}\), also \(|f'-f|\le 2+|\log(d'/d)|\), and
+\(2(\cosh u-1)\le u^2e^{|u|}\). The factor \(1/(1+n)\) cancels \eqref{eq:block}. For
+fixed \(h\) the clipped multiplier is a constant plus a bounded multiplier on bounded
+degrees and bounded \(d\), hence acts in the form domain by~\eqref{eq:form}. This proves
+\eqref{eq:clipped} by density.
+
+For example if \((QK_LQ-z)y=Q L V L P D^{-1/2}u\), coercivity and~\eqref{eq:clipped},
+tested with \(M_h^2 y\), give
+\begin{equation}\label{eq:lift}
+ \|e^{\theta f}d^{1/2}y\|\le C\|e^{\theta f}u\|.
+\end{equation}
+The source estimate moves one \(M_h\) across a single vertex by \(M'_h/M_h\le
+C[(d'/d)^{1/4}+(d/d')^{1/4}]\) and~\eqref{eq:block}. First absorb the error
+in~\eqref{eq:clipped}, then let \(h\) increase. For a weight involving degree alone,
+\(f_0=\sqrt{1+n}\), the same proof gives \eqref{eq:lift} with an unweighted right side
+times a constant. In particular restricting the high equation to degrees through
+\(m\ge4\) costs at most \(Ce^{-c\sqrt m}\) in solution form norm for unit \(u\),
+\emph{even without endpoint weights}. The discarded tail has this bound
+by~\eqref{eq:form} and~\eqref{eq:lift} with \(f_0\). The Galerkin error is at most a
+fixed multiple of the best form error by coercivity and boundedness in the form norm.
+This argument uses the whole infinite inverse to estimate the error. It does not sum an
+absolute small-coupling series over all degrees.
+
+\section{Regularity of the reduced pencil}\label{sec:3}
+
+A spectator line can carry a continuously varying momentum past many vertices. Changing
+one exterior momentum then differentiates an arbitrary spectator function. We instead
+move \emph{both} ends of an entire finite history. We use smallness of the approximation
+error only after these changes of variables.
+
+\subsection{Finite histories}\label{sec:3.1}
+
+Consider a product from a pair back to a pair of kinetic-normalized vertices \(d^{-1/2}L
+V L d^{-1/2}\), scalar degree projections, identities and multipliers \(d^{-1}\).
+Suppose the history has \(k\) steps and degrees at most \(m\). Bounded scalar
+coefficients per step are allowed. Denote the product by \(F\). There exist fixed
+constants such that
+\begin{equation}\label{eq:history}
+ \left\|\left(\frac{d}{dt}\right)^j e^{-itA}F e^{itA}\right\|
+ \le \exp\!\big(C(1+k)^2(1+m)^2\big)\, C_0^{j+1}(j!)^2.
+\end{equation}
+The large prefactor will only be used through its logarithm. It covers sums over the
+intermediate degrees and the expansion of a fixed bounded number of alternatives at each
+step.
+
+To see this, expand the symmetrizations at the interfaces into permutations. Regard a
+spectator as a continuous line and every active interaction as a vertex conserving the
+sum of line momenta. The input momenta are \(x,1-x\), the output \(y,1-y\). All lines
+point forward in the ordered list. The integrations are positive flows in this finite
+directed graph. More precisely, \(d\nu_l(\alpha)/p\) becomes a constant times
+\(\delta(p-\sum k_i)\prod dk_i/k_i\) on the active lines. Equivalently, evaluating a
+vertex on its output configuration uses \(p^{-1}\int d\nu_r\) on the input. Starting
+from the output inner product and working backwards proves the graph prescription, with
+all identity lines carried through. On eliminating linear constraints the densities
+consist of constants, powers of line momenta and of active sums, and powers of kinetic
+sums. The cut factors remain \(\chi(d_j/\Lambda)\) on entire slices. There are at most
+\(C(1+k)(1+m)\) elementary factors, counting powers of sums as single factors. All
+Jacobians for solving the incidence constraints by a spanning forest have absolute value
+one, by eliminating leaves.
+
+Each component connects an input to an output. If there are two components, there is one
+exterior momentum variable, with \(y=x\) or \(y=1-x\), including a possible through
+line. If there is one, use both exterior variables. An identity history can be treated
+directly. At fixed exterior data the internal flow polytope is bounded since every time
+slice has total one. Its vertices are basic forest solutions. A positive cycle in the
+undirected support permits a signed variation in both directions, so a vertex has forest
+support. Conversely fixing a forest solves the balances uniquely when consistent. Each
+nonzero tree value is a signed sum of boundary fluxes across a cut. Up to sign the
+possibilities are
+\begin{equation}\label{eq:tree}
+ 1,\ x,\ 1-x,\ y,\ 1-y,\ x-y,\ x+y-1.
+\end{equation}
+The list follows by subtracting two subset sums of the input and output lists. Thus
+feasibility, vertex supports and the face lattice are constant on each open chamber of
+this list, also in the two-component description after imposing the equality. Faces are
+specified by zero edges. Ignore zero-measure chamber walls in the independent variables.
+No measure on a wall is lost here. Before disintegration the independent variables are
+the output fraction and successive free input fractions with absolutely continuous
+measures. On the strictly positive region the only linear relations among the boundary
+fluxes are the component balances, by incidence rank. Forced zero lines give no strictly
+positive region.
+
+Triangulate each polytope by flags of faces, using the barycenter of the vertices of
+each face. The barycenters, and then each internal line at fixed simplex coordinates,
+are nonnegative combinations of feasible tree values. The volume factor has the same
+relative control. In a flag \(F_0\subset\cdots\subset F_h\) with dimensions
+\(0,\ldots,h\), choose for each \(i\ge1\) an edge zero on \(F_{i-1}\) and positive
+somewhere on \(F_i\). In those linear coordinates the simplex determinant is triangular,
+with diagonal the values of the chosen edges at the barycenters of \(F_i\). The
+coordinate conversion to a fixed volume form on the direction space is independent of
+exterior data. This avoids differentiating a possibly cancelling determinant.
+
+Now make the change \((x,y)\mapsto(\phi_t x,\phi_t y)\), using one independent variable
+when appropriate. This is the conjugation \eqref{eq:flow}, with exterior Jacobian and
+density factors. The flow commutes with reflection, preserves every chamber, and on a
+fixed complex disk around \(t=0\) each nonzero quantity in~\eqref{eq:tree} is multiplied
+by \(1+O(|t|)\) uniformly. Indeed the polynomial flow exists on a common disk on
+\([0,1]\) with spatial derivative \(1+O(|t|)\). Apply the difference formula also to
+\(x-(1-y)\). The same relative bound holds for every positive internal line, active sum,
+simplex factor and kinetic sum, by positivity, taking reciprocals on a smaller disk. For
+real \(t\), every cutoff factor has derivative bounds \(C^{j+1}(j!)^2\) independent of
+the scale. Where a derivative can be nonzero its argument is bounded and its analytic
+inner function has a common Cauchy bound. In the chain rule, the coefficient at order
+\(j\), divided by \(j!\), is bounded by a sum over \(1\le h\le j\) of
+\(C^{j+h}h!\binom{j-1}{h-1}\). This gives the claimed bound. For products of \(b'\)
+factors, the Leibniz sum costs at most another \(2^{j+b'}\) besides the product of
+constant bounds and \((j!)^2\), since \(\prod j_i!\le j!\). For an undifferentiated
+cutoff one may use 1. All bounds compare to the \emph{uncut positive history}, with
+every cutoff replaced by one.
+
+The norm of the positive majorant follows from~\eqref{eq:block}, summing the positive
+permutation terms back together before using the symmetric block estimate. Constants
+from the number of factors and paths are covered by~\eqref{eq:history}. First
+differentiate the bilinear forms against arbitrary nonnegative absolute test functions
+with this majorant. The next derivative bound gives norm Taylor remainders, so the
+derivatives are operator-norm derivatives. Translation by the real unitary group gives
+the estimate for all real \(t\). This proves \eqref{eq:history}.
+
+\subsection{Commutator bounds by polynomial approximation}\label{sec:3.2}
+
+Restrict the high equation to \(4\le n\le m\) in even parity. The bounded normalized
+matrix
+\[
+ C_m(z)=d^{-1/2}(Q_m K_L Q_m-z)d^{-1/2}
+\]
+on that space has real part bounded below by a fixed positive constant, and real part
+bounded above by \(C(1+m)\). Its imaginary part has norm at most \(2/16\) on \(\mathcal
+U\). With \(h_m=c_1/(1+m)\) small enough,
+\(\|1-h_m C_m(z)\|\le1-c_2/(1+m)\). For example first use the spectral bounds for
+\(1-h_m\Re C_m\), then add \(h_m\|\Im C_m\|\), using \(0.96-8/16>2/16\).
+
+For integer \(r\ge2\) take \(m=r^2\), replace \(C_m^{-1}\) by
+\(h_m\sum_{k=0}^{r^4}(1-h_m C_m)^k\), and sandwich by the two normalized end vertices
+without \(g\). Call this \(F_r\). The geometric error and~\eqref{eq:lift} for degree
+alone give
+\[
+ \sup_{\mathcal U}\|T_L/g^2-F_r\|\le C e^{-c r}.
+\]
+All powers are finite histories. For the conjugated difference \(F_{r+1}-F_r\),
+\eqref{eq:history} bounds order \(j\) by \(\exp(C r^{16})C_0^{j+1}(j!)^2\), whereas its
+norm for \emph{every real} \(t\) is at most \(C e^{-c r}\).
+
+To retain this bound under differentiation, we use polynomial approximation. Take
+\(M=\lceil C_3 r^{16}\rceil\) large and the Taylor polynomial of degree \(M-1\) at zero.
+On \(|t|\le (4C_0 M)^{-1}\) the remainder has norm at most \(C_0\exp(Cr^{16})4^{-M}\),
+using \(M!\le M^M\). Choose \(C_3\) to make this at most \(C e^{-c r}\). The polynomial
+has that same order of sup norm there. Iterating the elementary Markov polynomial
+derivative inequality after rescaling, or applying it to scalar pairings, bounds the
+\(j\)-th derivative at zero for \(j<M\) by
+\[
+ C (4C_0 M^3)^j e^{-c r}.
+\]
+These derivatives are the derivatives of the difference. For fixed \(j\) the finitely
+many small indices can use \eqref{eq:history}. The telescope now converges in every
+fixed \(C^j(A)\), uniformly in the regulators. Holomorphy with these norms follows by
+locally uniform convergence, giving the same bounds for fixed \(z\)-derivatives on
+smaller disks. The direct pair term is one history. In particular, uniformly on a
+neighborhood of \(I\),
+\begin{equation}\label{eq:regularity}
+ B_L(z)= b-zD^{-1}+O_{C^j(A)}(g),\quad
+ \partial_z B_L(z)=-D^{-1}+O_{C^j(A)}(g^2).
+\end{equation}
+The argument supplies the regularity of the nonlocal part of the pencil. Bare estimates
+in operator norm for that part would not suffice for the next step.
+
+\section{Boundary values of the energy-dependent inverse}\label{sec:4}
+
+We now obtain bounds uniform as the spectral parameter approaches the real axis.
+Suppress \(L\). Write
+\[
+ B=B(E+i\eta)=H_\eta-i\eta J_\eta,\quad H_\eta=\Re B,\qquad
+ C_\eta=i[H_\eta,A]\quad (\eta\ge0).
+\]
+Use the continuous divided difference at zero. By the high resolvent identity,
+\(J_\eta\ge D^{-1}\). More explicitly the additional term is the square of the high lift
+from the normalized pair to the high Hilbert space. By~\eqref{eq:regularity},
+\(J_\eta=D^{-1}+O_{C^j(A)}(g^2)\). The free commutator is multiplication by
+\(E x(1-x)(2x-1)^2\). On the zeros of \(b-E x(1-x)\) both this function and \(x(1-x)\)
+are uniformly positive. Compactness on \([0,1]\) in all the stated parameters
+and~\eqref{eq:regularity} therefore give constants \(\gamma>0,\ k>0\) such that
+\begin{equation}\label{eq:positive}
+ C_0,\ C_\eta,\ J_\eta\ \ge\ \gamma\,1-k H_\eta^2.
+\end{equation}
+This denotes three separate inequalities. We have reduced \(g_0\) if necessary, taking
+\(0\le\eta\le\eta_0\) in a smaller disk. No commutator of an individual number-changing
+vertex is needed.
+
+Regularize by \(G_\epsilon=(B-i\epsilon C_0)^{-1}\) for \(0<\epsilon\le\epsilon_0\),
+with \(\epsilon_0,\eta_0\) small fixed. For \(u\) and \(f=(B-i\epsilon C_0)u\), one has
+\(\|H_\eta u\|\le\|f\|+C(\eta+\epsilon)\|u\|\).
+Taking the negative imaginary part of the pairing with \(u\), applying
+\eqref{eq:positive}, and absorbing \(O((\epsilon+\eta)^3)\|u\|^2\), gives
+\begin{equation}\label{eq:inverse}
+ (\eta+\epsilon)\|u\|^2
+ \le C\left(|\langle u,f\rangle|+(\eta+\epsilon)\|f\|^2\right).
+\end{equation}
+The adjoint satisfies the same bound with the opposite sign in the imaginary part. Hence
+the inverse exists, with norm \(O((\eta+\epsilon)^{-1})\), also at
+\(\epsilon=0,\eta>0\). For \(F_\epsilon=W G_\epsilon W\) this yields
+\[
+ \|G_\epsilon W\|+\|W G_\epsilon\|
+ \le C(1+\|F_\epsilon\|)^{1/2}/\sqrt{\eta+\epsilon}.
+\]
+In \(\partial_\epsilon G_\epsilon=i G_\epsilon C_0 G_\epsilon\), replace \(C_0\) by
+\(i[B-i\epsilon C_0,A]\) with norm error \(O(\eta+\epsilon)\) by~\eqref{eq:regularity}.
+The main term is a commutator of \(G_\epsilon\) with \(A\) up to a scalar of modulus
+one, by differentiating the inverse identity. Since \(\|AW\|\le1\),
+\[
+ \|\partial_\epsilon F_\epsilon\|
+ \le C\epsilon^{-1/2}(1+\|F_\epsilon\|).
+\]
+Integration from \(\epsilon_0\) gives a uniform bound and then a uniform
+\(O(\sqrt\epsilon)\) error at zero. The regularized expression is continuous up to
+\(\eta=0\). Its derivatives in \(E,\eta\) have norm \(O(1/\epsilon)\) by the inverse
+rule, \eqref{eq:regularity} and~\eqref{eq:inverse}. For two arguments at distance
+\(\delta\), use \(\epsilon=\delta^{2/3}\) for small \(\delta\). This proves
+\eqref{eq:lap} and the asserted Hölder bound. The lower half follows by adjoints. Since
+\([A,D^{-1/2}]\) is bounded by the flow formula, \(W D^{-1/2} W^{-1}\) and its
+reversed-weight counterpart are bounded. This gives \eqref{eq:compression} up to the
+cut.
+
+\section{Cutoff errors and small momentum transfers}\label{sec:5}
+
+We quantify the nonlocal correction made by~\eqref{eq:operator}. The error can contain
+paths leaving and returning to the retained region. Suppressing it before inversion is
+not justified. Set \(R=r_L\) and first suppose \(R\ge4\). The subspace \(f\le R\) is a
+common form restriction on which both \(L\) and 1 act identically. For the high equation
+in~\eqref{eq:lift} with input \(u=D^{-1/2}v\), \(\|e^{\theta f}u\|\le C\|v\|\). The
+discarded high form tail at \(f>R\) costs \(C e^{-cR}\|v\|\) by~\eqref{eq:form}
+and~\eqref{eq:lift}. Galerkin comparison thus applies to this common high subspace. The
+normalized right end vertices there may still differ on the low input with \(f>R\), but
+that input has norm \(O(e^{-cR})\|v\|\) and~\eqref{eq:block} applies. The left end is
+estimated by the same argument. Restoring \(g^2\) proves the first line
+of~\eqref{eq:cutoff}. Changing \(b\) costs \(C g^2|\Delta b|\) by high coercivity and
+the resolvent identity in the forms. This proof uses endpoint weights in comparing the
+two self-energies.
+
+For the physical compression in~\eqref{eq:compression}, take a Hilbert source \(u=Pu\)
+of norm one and \(y=(K_L-z)^{-1}u\), \(0<\eta=\Im z\le\eta_0\). Then
+\begin{equation}\label{eq:tail}
+ \|e^{\theta f} d^{1/2} y\|\le C/\eta .
+\end{equation}
+Indeed test with \(M_h^2 y\) as in~\eqref{eq:clipped}. On \(d\ge 32\) the
+spectral-parameter term is absorbed by the kinetic lower bound. On \(d<32\) the weight
+is bounded and \(\|y\|\le1/\eta\). The source term is bounded by \(C\|d^{1/2}M_hy\|\)
+because \(u\) is in degree two and \(M_h/\sqrt D\) is bounded there. This proves
+\eqref{eq:tail} after absorption and monotone convergence, for both signs and also for
+\(L=1\).
+
+Let \(y_1\) denote the uncut solution with the same source, and \(y_L\) the cut
+solution. Each belongs to both form domains by~\eqref{eq:tail} and~\eqref{eq:form}. Test
+the subtracted equation using the opposite-sign solution with any unit pair source. The
+kinetic parts cancel for equal \(b\). In the interaction difference use
+\[
+ V-L V L=(1-L)V+L V(1-L).
+\]
+Its pairing is bounded using~\eqref{eq:block} on the two \(((1+n)d)^{1/2}\)-weighted
+norms. The side with \(1-L\) has \(f\ge R\), hence gains \(C e^{-cR}\)
+from~\eqref{eq:tail}. The same estimates justify the identity on these vectors by finite
+truncation. This gives
+\begin{equation}\label{eq:resolvent}
+ \|P[(K_L-z)^{-1}-(K_1-z)^{-1}]P\|
+     \le C (e^{-cR}+|\Delta b|)/\eta^2.
+\end{equation}
+If \(\delta=e^{-cR}+|\Delta b|\) is small, for \(|\eta|<\delta^{3/7}\) move the
+comparison out to that height and use \eqref{eq:lap}--\eqref{eq:compression} to come
+back. This costs \(O(\delta^{1/7})\) in~\eqref{eq:compression}. For larger heights
+\eqref{eq:resolvent} suffices. Enlarging constants for the remaining bounded \(R\)
+proves \eqref{eq:cutoff}. In particular taking the real boundary first is legitimate
+with the indicated weights.
+
+\subsection{Exact correction for a sharp high-space restriction}\label{sec:5.1}
+
+There is also an exact way to keep the terms crossing a truncation surface. In the
+\emph{uncut} even problem split the high space into \(R_0=Q1_{\{n\le N,\,d\le\Lambda\}}\) and \(R_1=Q-R_0\), taking finite \(N,\Lambda\) here. These projections
+preserve the form domain by~\eqref{eq:form}. In the order \(P,R_0,R_1\) write \(K_1-z\)
+as the block form
+\[
+ \begin{pmatrix}
+ U & F^* & G^*\\
+ F & H_0-z & J^*\\
+ G & J & H_1-z
+ \end{pmatrix}.
+\]
+These block symbols are local to this subsection. Eliminating \(R_1\) first subtracts the
+operator
+\[
+ C(z)=\bigl(C_{ij}(z)\bigr)_{i,j=0,1}
+ =\begin{pmatrix}G^*\\ J^*\end{pmatrix}
+   (H_1-z)^{-1}\begin{pmatrix}G & J\end{pmatrix}
+ \quad\text{on }P\oplus R_0.
+\]
+For complex \(z\), the correction affects both diagonal blocks and both off-diagonal blocks, with adjoints taken at the conjugate parameter.
+In particular, \(C_{10}(z) = C_{01}(\bar z)^*\). Even momentum-conserving vertices can
+connect distinct retained fractions through this inverse. Equivalently eliminate \(R_0\)
+first. In the notation \(M_z=(H_0-z)^{-1}\), \(Y_z=G-JM_zF\), and \(Z_z=H_1-z-JM_zJ^*\),
+the correction to the \emph{pair self-energy} obtained by keeping only \(R_0\) is
+\begin{equation*}\tag{18a}\label{eq:sharp}
+ D^{-1/2}Y_{\bar z}^{*} Z_z^{-1}Y_zD^{-1/2}.
+\end{equation*}
+Both identities follow by substitution of the eliminated form equation. The inverse
+\(Z_z^{-1}\) is the \(R_1,R_1\) compression of the high inverse by the same
+substitution. In particular the correction is positive at real \(z\in I\). These
+formulas do not require \(J\) to be small. In the full high-form norm \(\|y\|_q\) the
+Galerkin error for source \(QK_1P D^{-1}v\) is at most \(Cg e^{-c r_L}\|v\|\),
+by~\eqref{eq:lift} and~\eqref{eq:form}, since \(f\ge r_L\) on \(R_1\). Pair the error
+with the other end vertex using~\eqref{eq:block}. This proves
+\[
+ \|D^{-1}Y_{\bar z}^{*}Z_z^{-1}Y_zD^{-1}\|\le Cg^2 e^{-c r_L},
+ \qquad z\in\mathcal U .
+\]
+For pair fractions in any fixed compact interior set the endpoint factors can be removed
+with a fixed cost. This controls the cumulative omitted paths including repeated
+crossings. It makes no regularity claim for differentiating a sharp mass step along
+\eqref{eq:flow}. The real-axis argument in Sections~\ref{sec:3}--\ref{sec:4} uses the
+smooth mass factor in~\eqref{eq:operator}.
+
+\subsection{Soft lines, zero transfer and the vacuum}\label{sec:5.2}
+
+\paragraph{Soft lines.} On any spectral subspace \(K_L\le M^2\), the squared norm in
+configurations with \(\min x_i<\tau\) is at most \(\tau M^2/0.96\) times the squared norm
+of the state by~\eqref{eq:form}. Equation~\eqref{eq:tail} and the high tail comparison
+treat virtual soft lines in the inverse, for which the spectral projection estimate
+alone is insufficient. In a fixed compact positive total band this also controls
+absolute soft momenta. The kinetic closure has no vector supported on \(x_i=0\).
+
+\paragraph{Zero transfer.} The exchange integral already at the \(2\to4\to2\) step
+contains, for two internal lines of total \(s>0\), a factor
+\begin{equation}\label{eq:transfer}
+ \int_0^s\frac{dk}{k(s-k)}
+       \frac{1}{1/k+1/(s-k)+h}
+   =\int_0^1\frac{du}{1+s h u(1-u)}.
+\end{equation}
+Here \(h\) collects the remaining kinetic and spectral terms after factoring out the
+mass coefficient. The integral tends to one as \(s\downarrow0\) if \(s h\to0\), in
+particular when the remaining fractions stay in a fixed compact interior set and \(h\)
+stays bounded. A simultaneous soft limit of another fraction can change this value. A
+cutoff can erase this whole contribution for \(s=O(1/\Lambda)\). Its pointwise error
+need not tend uniformly to zero. In~\eqref{eq:history} a transfer tending to zero is
+changed by a bounded \emph{relative} factor, including for \(s=|x-y|\) and
+\(s=|1-x-y|\). The inverse estimates \eqref{eq:cutoff} use integrated errors. The true
+through-line delta terms were counted separately.
+
+\paragraph{The vacuum and an exact zero mode.} The vacuum is an isolated zero-total
+summand for this operator, with no coupling to \(a>0\). The scalar correction \(g
+c(g)/2\) is retained when choosing the Euclidean reference mass parameter.
+Appendix~\ref{sec:B.3} identifies it by separating the graphs with identically zero
+harmonic drops. Equations~\eqref{eq:interaction}--\eqref{eq:operator} do not include an
+extra constrained \(k=0\) oscillator or unspecified induced operators from a different
+quantization. No negligible-norm assertion about such operators follows from a
+small-\(x\) probability estimate.
+
+\section{Spectral multiplicity on the band}\label{sec:6}
+
+A small change in a weighted density could add a second channel of very small weight.
+The current identity below rules this out. Use inner products linear in the second
+argument,
+\(\mathcal X=\operatorname{Dom} A\) with weight \(W^{-1}\), and its pivot dual
+\(\mathcal X^*\). At a fixed \(E\in I\) define
+\[
+ R_\pm=B(E\pm i0)^{-1}:\mathcal X\to\mathcal X^*,\quad
+ S=(R_+-R_-)/(2\pi i),\quad H=B(E),\quad \Pi=1_{[0,\infty)}(A).
+\]
+Limits have the meaning of~\eqref{eq:lap}. Thus \(S=S^*\), \(H S=0\), and \(H R_\pm
+u=u\) in the dual. The multiplication of these limits by \(H\) is justified
+by~\eqref{eq:regularity}.
+
+\subsection{A one-sided estimate}\label{sec:6.1}
+
+For \(u\in\operatorname{Dom}\langle A\rangle^2\) we claim
+\begin{equation}\label{eq:onesided}
+ (1-\Pi)R_+u,\quad \Pi R_-u\ \in\mathcal X .
+\end{equation}
+To prove this, put
+\(E_j=1_{[j,j+1)}(A)\), \(j\in\mathbb Z\). The blocks of any uniformly \(C^k(A)\) family
+\(Y\) satisfy
+\[
+ \|E_i Y E_j\|\le C_k(1+|i-j|)^{-k}.
+\]
+For \(|i-j|>2\) solve the commutator equation on the block, moving the two bounded
+differences \(A-i,A-j\) to the error side, and iterate. In particular \(i[H,\Pi]\) maps
+\(\mathcal X^*\) boundedly into \(\mathcal X\) since across opposite signs \(1+|i-j|\)
+controls both weights. These estimates also work for differences with the corresponding
+\(C^k\) bound. In what follows \(k=12\) suffices.
+
+For the upper sign write \(w(a)=\max(-a,0)\), \(F=-w^3/3,\ G=w^{3/2}/\sqrt3\), evaluated
+on \(A\). Write \(v=B(E+i\eta)^{-1}u\), first with \(u\) smooth in \(A\), at \(\eta>0\).
+This \(v\) has the same finite power domains by differentiation of the bounded inverse
+at fixed \(\eta\). For each \(Y=H_\eta,J_\eta\) the following bounds hold for every
+\(\delta>0\),
+\begin{equation}\label{eq:cubic}
+ \begin{split}
+ \|[Y,w]v\|^2 &\le \delta\|wv\|^2+C_\delta\|Wv\|^2,\\
+ |\langle v,(i[Y,F]-w\,i[Y,A]\,w)v\rangle|
+ +|\langle v,[G,[G,Y]]v\rangle|
+ &\le \delta\|wv\|^2+C_\delta\|Wv\|^2.
+ \end{split}
+\end{equation}
+To verify them on two negative blocks, \(w=-A\), \(F=A^3/3\). The difference of the
+cubic commutator and its indicated leading term is a constant times the third iterated
+commutator, by \((a^3-b^3)/3-ab(a-b)=(a-b)^3/3\). The first commutator with \(w\) is
+bounded there. For the double commutator subtract the same scalar \(G(i)\) on both
+blocks. Its block is bounded by
+\(C(1+|i|+|j|)(1+|i-j|)^{2-k}\) by the mean value bound for \(G\). Summing by \(2ab\le
+a^2+b^2\) gives a bound by \(C\sum_{j<0}(1+|j|)\|E_j v\|^2\) for the quadratic errors.
+On two nonnegative blocks all errors vanish. On opposite signs every polynomial weight
+of degree at most three is paid for by the separation, so the quadratic errors are
+bounded by \(C\|Wv\|^2\) and the off-diagonal first commutator norm by \(C\|Wv\|\), by
+summable row and column bounds. Splitting the negative tail at a sufficiently large
+fixed \(|j|\) proves \eqref{eq:cubic}.
+
+Using \(H_\eta v=u+i\eta J_\eta v\) gives the exact identity
+\[
+ \langle v,i[H_\eta,F]v\rangle
+   =2\Re i\langle u,Fv\rangle +2\eta\Re\langle J_\eta v,Fv\rangle .
+\]
+The last real pairing equals \(-\langle Gv,J_\eta Gv\rangle\) plus a double-commutator
+error controlled by~\eqref{eq:cubic}. The displayed negative term can be dropped since
+\(J_\eta\ge0\). The source pairing costs \(C\|\langle A\rangle^2 u\|\|wv\|\). The lower
+bound on the left by~\eqref{eq:positive}, \eqref{eq:cubic} is
+\[
+ (\gamma-\delta)\|wv\|^2-k\|H_\eta wv\|^2-C_\delta\|Wv\|^2 .
+\]
+Commute \(w\) through \(H_\eta\), then through \(J_\eta\) in the equation for \(v\).
+Equation~\eqref{eq:cubic} bounds \(\|H_\eta wv\|^2\) by
+\(C\|wu\|^2+(C\eta^2+C\delta)\|wv\|^2+C_\delta\|Wv\|^2\). Choose \(\delta\), then
+\(\eta_0\), sufficiently small. Since \(\|Wv\|\le C\|W^{-1}u\|\) by~\eqref{eq:lap}, we
+have a uniform bound on \(\|wv\|\). The same calculation for the lower sign uses
+\(w(a)=\max(a,0)\), \(F=w^3/3\), with the sign of the imaginary part reversed. Passing
+by weak compactness on the indicated half and using the dual limit proves
+\eqref{eq:onesided}, including by approximation in the source norm.
+
+\subsection{The current projection}\label{sec:6.2}
+
+Define \(J=2\pi i[H,\Pi]:\mathcal X^*\to\mathcal X\). Then
+\begin{equation}\label{eq:current}
+                              S J S=S.
+\end{equation}
+Indeed, by~\eqref{eq:onesided}, \(\Pi S u=R_+u/(2\pi i)+v_0\) with \(v_0\in\mathcal X\)
+for smooth sources. In \(i[H,\Pi]S u=i H\Pi S u\) the second term of the commutator
+vanishes. The resulting expression is \(u/(2\pi)+iHv_0\), now in \(\mathcal X\). Pair
+against \(S u'\) and use \(H S u'=0\). Density and the two opposite weighted bounds
+extend the identity. This proof does not take the trace of a distribution.
+
+Consequently \((W S W)(W^{-1}J W^{-1})\) is a bounded idempotent with range exactly the
+range of \(W S W\). At \(g=0\) the latter has rank one. In fact the jump is the delta
+density at \(b-E x(1-x)=0\) in the measure \(D(x)dx/(4\pi)\). Its two simple roots give
+a single nonzero evaluation on symmetric functions, bounded in the local Sobolev norm
+provided by~\eqref{eq:flow}. The weighted jump converges in norm to this free jump as
+\(g\downarrow0\), uniformly in \(b,E,L\). To see it, first move to fixed small heights
+on both sides by the uniform Hölder estimate, then use the inverse difference at those
+heights and~\eqref{eq:regularity}, \eqref{eq:inverse}. The weighted current converges by
+the off-diagonal block bounds and~\eqref{eq:regularity}. Thus for sufficiently small
+\(g_0\) the idempotents differ in norm by less than one. Each is injective on the
+other's range, so the perturbed jump has rank exactly one at every \(E\in I\).
+
+By~\eqref{eq:compression} the pair spectral density tested on \(W\)-smoothed sources is
+\(W D^{-1/2} S D^{-1/2} W\). The range of \(D^{-1/2} W\) is dense in \(\mathcal X\) for
+its graph norm. To see this, on the half interval straighten the flow by
+\(ds/dx=1/v(x)\), and flatten the measure. This gives a full real line and
+\(C_c^\infty\) is a core there, with \(D^{1/2}\) smooth on each such support. Hence the
+density still has rank one and is nonzero. Poisson inversion on an open neighborhood
+(the estimates persist on a slightly enlarged \(I\)) gives precisely this absolutely
+continuous matrix measure, with no singular term. A countable dense list of smoothed
+pair sources suffices, choosing a dense list before applying \(W\).
+
+Finally their spectral translates generate the whole band. Otherwise a nonzero vector in
+the spectral band orthogonal to those translates would in particular have zero pair
+component. The kinetic lower bound in \(Q\) forbids this, and the odd sector is absent.
+In the spectral representation the countable Gram matrix of the generators has rank one
+almost everywhere, which proves part~4. All assertions are per total \(a\) and hence
+uniform on compact positive longitudinal bands.
+
+\section{From simple spectrum to the two-particle range}\label{sec:7}
+
+For the operator \eqref{eq:operator} the joint spectral representation on the band is
+simple with measure class \(d\rho(a)\,dE\). For a free symmetric pair of mass \(\mu_L\)
+the change \(E=\mu_L^2/[x(1-x)]\) has the same class and multiplicity there, since on
+\(0<x<1/2\) it is one-to-one with nonzero derivative at the relevant energies. The map
+to ordinary energy and momentum has nonzero Jacobian for \(a>0\).
+
+Suppose an identification with the \emph{entire} relevant physical joint spectral space
+is given, with this mass and these translations, and the light shell has Haag--Ruelle
+isometries intertwining translations. Each two-particle isometry is then onto the band.
+Its range projection commutes with translations and must be a characteristic function in
+the simple representation. Missing a set of positive measure would contradict the
+isometry applied to free packets supported there. This works separately in both time
+directions.
+
+In a local theory where the closed span of the ranges of two Araki--Haag detectors on
+admissible regions is the two-particle scattering space there, this argument gives
+exhaustion on the band by covering it by such regions. Distinct pair velocities hold
+throughout the chosen band. The spectral proof is independent of the detector limits.
+For the specific weak Euclidean model we give the identification in Appendix~\ref{sec:B}
+and check the local scattering and range statements directly in Appendix~\ref{sec:C}.
+
+The restrictions on the band enter twice. At the pair threshold the free commutator
+in~\eqref{eq:positive} vanishes at \(x=1/2\). At higher energies the eliminated space
+can itself carry spectrum. Even for three free particles the equations \(\sum x_i=1\)
+and \(\sum 1/x_i=E/\mu^2\) generically leave a curve of configurations above threshold.
+In that case the multiplicity space is infinite dimensional, and an isometric
+intertwiner may have proper range. The argument for a single pair channel does not
+settle completeness at all energies.
+
+\appendix
+\section{A common lower bound on the quartic form}\label{sec:A}
+
+We derive stability directly from a weak Euclidean Gibbs law at one positive coupling by
+evaluating a positive quadratic form on tests of increasingly high momentum. The
+estimate concerns a first moment only. We supply the local bounds and the spectral
+inequality used in the argument. The general tools used here include the spectral
+theorem, Gaussian integration by parts, Gaussian moment inequalities, and elementary
+complex analysis.
+
+\subsection{The local Euclidean estimate}\label{sec:A.1}
+
+Take the centered plane Gaussian field \(X\) of covariance \(C=(1-\Delta)^{-1}\), with
+\(Z_j={:X^j:}_1\) and \(Z_0=1\). For a bounded measurable region \(\Omega\) weight the
+law by
+\(\exp[-\lambda Z_4(1_\Omega)/24]\) and normalize. For all small
+\(0\le\lambda\le\lambda_*\), as \(\Omega\) exhausts the plane, expectations of
+observables \(F\) in free \(L^4\) on any fixed finite collection of unit cells converge.
+Uniformly, with \(m\) the number of cells,
+\begin{equation}\label{eq:local}
+ |\mathbb E_{\lambda,\Omega}F|\le C_m\|F\|_{4,0},\qquad
+ |\mathbb E_{\lambda,\Omega}F-\mathbb E_0 F|\le C_m\lambda\|F\|_{4,0}.
+\end{equation}
+Here and below a local observable belongs to the Gaussian sigma field generated by tests
+in that region, with boundary traces taken by approximation. Constants are independent
+of cell positions. We prove these statements next.
+
+\paragraph{Single cells.} In a unit square \(U\) put \(V_U=Z_4(1_{U\cap\Omega})/24\).
+For every fixed \(p<\infty\),
+\begin{equation}\label{eq:cell}
+ \sup_{U,\Omega}\|e^{-\lambda V_U}-1\|_{p,0}\le C_p\lambda
+ \qquad (0\le\lambda\le1).
+\end{equation}
+To estimate the lower tail, we use the heat integral
+\(C(z)=\int_0^\infty e^{-s-|z|^2/(4s)}ds/(4\pi s)\)
+gives \(C(z)\le C'(1+\log^+(1/|z|))\) near zero, \(|\nabla C(z)|\le C'/|z|\) there, and
+exponential decay with every fixed derivative beyond radius one. Smooth the field with a
+compact mollifier of radius \(e^{-h}\). The Wick quartic of the smoothed field is
+bounded below by \(-6\sigma_h^4\), where the variance \(\sigma_h^2=O(1+h)\). The \(L^2\)
+error of the integrated Wick polynomial is \(O(e^{-\alpha h})\) for some \(\alpha>0\),
+uniformly in the subset. Indeed in its squared norm the covariances are \(4!\) times
+fourth powers of the original, once and twice smoothed kernels with coefficients
+\(1,-2,1\). Inside radius \(e^{-h/2}\) integrate the fourth power log bound and the
+smoothed bound \(C'(1+h)^4\). Outside, the gradient bound gives \(O(e^{-h/2}(1+h)^3)\)
+on the bounded difference region. This also constructs the Wick limit. The \(L^p\) error
+for \(p\ge2\) is at most \(C p^2 e^{-\alpha h}\) by the Gaussian homogeneous chaos
+inequality. For a lower-tail level \(t\) large choose \(h=c\sqrt t\) with \(c\) small
+enough that the smoothed lower bound exceeds \(-t/2\), then \(p\) of order \(e^{\alpha
+h/4}\). Markov's inequality gives a tail bounded by \(2^{-p}\). This yields every fixed
+exponential moment of the negative part. Hölder and the ordinary Wick moments give
+\eqref{eq:cell}.
+
+\paragraph{Separated sets and interpolation.} Two elementary Gaussian estimates will be
+used. For disjoint unit cells \(U_i\) a fixed \(p_0\) suffices for
+\begin{equation}\label{eq:gaussian}
+ \mathbb E_0\prod_i |F_i|\le \prod_i\|F_i\|_{p_0,0}.
+\end{equation}
+The same bound holds with a union of any subcollection treated as one block. Indeed for
+first-chaos vectors represented by tests \(h_i\) supported on the blocks,
+\(\|\sum h_i\|_{H^{-1}}^2\le p_0\sum\|h_i\|_{H^{-1}}^2\).
+Pair against an \(H^1\) test, using smooth cutoffs equal to one on each block with
+uniformly bounded gradients and bounded overlap of their enlargements. A union uses one
+cutoff with the same bounds. For completeness the finite Gaussian inequality follows by
+applying the Ornstein--Uhlenbeck semigroup \(P_t\) in each standardized block. For
+positive smooth bounded functions bounded away from zero put \(u_i=(P_t
+|F_i|^{p_0})^{1/p_0}\). Differentiating \(\mathbb E\prod u_i\) and integrating by parts
+for the joint Gaussian yields the product times the quadratic form of
+\(p_0\,1-\operatorname{Cov}_{\mathrm{joint}}\) on the list of gradients of \(\log u_i\),
+inside the expectation. It is nonnegative by the first-chaos bound. Compare zero and
+infinite time, then approximate. This proves \eqref{eq:gaussian} also for the local
+sigma fields.
+
+Take a finite set \(S\) of cells. Group them by connected components for neighbor
+distance at most a large fixed \(R_0\), using cell-center distances. Distinct components
+\(U,V\) have separation \(r_{UV}>R_0\) in this convention. Multiply each cross
+covariance between these components by a complex variable \(z_{UV}\), keeping
+within-component covariances unchanged. For
+\begin{equation}\label{eq:covariance}
+                 |z_{UV}|\le e^{c_0 r_{UV}}
+\end{equation}
+with \(c_0>0\) small, expectations of \(L^2\) observables of the original law on \(S\)
+extend holomorphically with bound \(e^{C|S|}\|F\|_{2,0}\). To check this, take smooth
+cutoffs \(\theta_U\) equal to one on the components and supported in their two-unit
+enlargements, with bounded derivatives. Extend the covariance change to the plane by the
+kernel
+\[
+ \sum_{U\ne V}(z_{UV}-1)\theta_U(s) C(s-t)\theta_V(t)
+\]
+with symmetric variables. This and its derivatives up to one in each variable are
+bounded by \(C'e^{-c'|s-t|}\) on their support, which has \(|s-t|\ge R_0-O(1)\) and both
+variables in the enlargements. Its relative covariance matrix \(T\) on the Gaussian
+first chaos has operator norm \(<1/10\) for large \(R_0\) and squared Hilbert--Schmidt
+norm \(\le C|S|\). For the operator bound write an \(H^{-1}\) test as an \(L^2\)
+function plus a divergence with the sum of squared norms equal to the squared \(H^{-1}\)
+norm, by applying \(1-\Delta\) to its inverse image. Integrate by parts and use the
+integral row and column bounds. For the Hilbert--Schmidt bound the \(H^1_s\otimes
+H^1_t\) kernel norm is exactly the required norm by Fourier transformation. Compression
+to any finite list of standardized coordinates preserves the bounds.
+
+In finite dimension the complex relative density against a standard normal \(Y\) is
+\(\det(1+T)^{-1/2}\exp[\tfrac12 Y^t(1-(1+T)^{-1})Y]\), with the branch from zero. Its
+squared \(L^2\) norm has log
+\[
+ -\Re\operatorname{tr}\log(1+T)
+ -\tfrac12\operatorname{tr}\log(1-2\Re(1-(1+T)^{-1})).
+\]
+Linear terms cancel. The remaining series is bounded by \(C\|T\|_{\mathrm{HS}}^2\) by the
+norm margin. Cauchy--Schwarz and approximation of local observables by cylinders prove
+the asserted extension. At zero cross covariance between two groups of components their
+expectations factor. This follows first for real variables by Gaussian independence and
+then by continuation. All these estimates also hold on slightly larger polydisks by the
+choice of \(c_0,R_0\).
+
+\paragraph{Summability and convergence.} Expand the weight as a product of \(1+F_i\),
+with \(F_i=e^{-\lambda V_{U_i}}-1\). For each selected set \(S\), first group neighbors
+as above and expand \(\mathbb E_0\prod_{i\in S} F_i\) in the Taylor series
+in~\eqref{eq:covariance} about zero, evaluated at one. Nonzero powers supply edges
+between the components. The coefficient of a disconnected graph factors by the
+independence just proved, since unused variables can be set to zero. A connected weight
+\(a(S)\) is the sum with all components joined, including the single-component case.
+Thus the partition function is exactly the sum over families of sets \(S\) at mutual
+distance \(>R_0\) of products of \(a(S)\), with empty product one.
+
+By~\eqref{eq:cell}--\eqref{eq:covariance} a
+specified edge set costs at most
+\[
+ (C\lambda)^{|S|}\prod_{UV\ \text{used}} 2e^{-c_0 r_{UV}} .
+\]
+Indeed use \eqref{eq:gaussian} on squared absolute values and sum the strictly positive
+powers. The sum over additional edges beyond a spanning tree costs at most
+\(\exp(C|S|)\), since the sum of all edge weights is bounded by the sum of an
+exponential kernel over cell pairs. Choose a deterministic neighbor tree in each
+component and one closest pair for each intercomponent tree edge. The resulting tree on
+cells determines the component tree. Hence
+\begin{equation}\label{eq:treebound}
+ |a(S)|\le (C\lambda)^{|S|}
+   \sum_{\text{trees on }S}\prod_{ij\ \text{in tree}} h(i-j),
+ \qquad h(k)=1_{|k|\le R_0}+2e^{-c_0|k|}.
+\end{equation}
+For fixed root \(i\), sum this bound over size \(n\) sets containing \(i\) by labelling
+the other vertices, allowing all positions in the tree sum, and dividing by \((n-1)!\).
+The bound is \((C\lambda)^n n^{n-2}\|h\|_1^{n-1}/(n-1)!\) for \(n\ge2\), with the
+singleton handled separately. Thus arbitrary fixed exponential weights in \(n\) can be
+paid by decreasing \(\lambda_*\).
+
+Denote the partition function of this gas on a
+finite cell set \(Y\) by \(Z(Y)\), with the partial-cell activities fixed. For \(i\in
+Y\),
+\begin{equation}\label{eq:gas}
+ \frac{Z(Y)}{Z(Y\setminus i)}
+ =1+\sum_{i\in S\subset Y} a(S)
+       \frac{Z(Y\setminus S^+)}{Z(Y\setminus i)},
+\end{equation}
+where \(S^+\) is the closed neighbor set and \(|S^+|\le B|S|\). Inductively each
+deletion in the fraction costs at most 2 if all smaller single-site ratios are within
+\(1/2\) of 1. Choose \(\lambda_*\) so \(\sum_{S\ni i}|a(S)|2^{B|S|}<1/2\) uniformly,
+also if every activity is multiplied by \(t^{|S|}\), \(|t|\le2\). This proves the
+induction including nonvanishing. Fixed finite deletion ratios have limits on
+exhaustion. Indeed the Taylor coefficients in \(t\) of the single-site ratio recursively
+use only smaller total orders in the fractions in~\eqref{eq:gas}. Those fractions are
+finite products of inverse single-site ratios. By induction on order their coefficients
+converge for fixed deletions, using the summable bound just proved and Cauchy's
+inequality on \(|t|\le 2\) for the fractions. The Taylor tails at \(t=1\) are uniformly
+small. Partial-cell activities tend to the full ones at every fixed site. This gives
+limits independent of exhaustion.
+
+For a local insertion \(F\) on \(m\) cells force those cells into one marked block with
+observable \(F\prod_{\mathrm{marked}} e^{-\lambda V_i}\), expanding only the other cells. In
+the neighbor graph join the marked cells at the outset. The bound for the marked
+connected weight with \(n\) additional cells is \(C_m\|F\|_{4,0}\) times the tree
+estimate with factor \((C\lambda)^n\). For clarity, in the complex covariance estimate
+use
+\(\|F\prod G_i\|_{2,0}\le\|F\|_{4,0}\|\prod G_i\|_{4,0}\)
+and apply \eqref{eq:gaussian} to the latter. In~\eqref{eq:covariance} treat the joined
+marked component as one set, possibly disconnected in space, using the same cutoff
+construction. For the tree sum contract the \(m\) marked cells to a root. Edges from the
+root have weight bounded by the sum of \(h\) from its \(m\) sites. Summing labelled
+trees with root degree \(j\) gives at most \(\|h\|_1^n m(m+n)^{n-1}\) for \(n\ge1\) by
+the tree degree formula, before division by \(n!\). For fixed \(m\) this costs \(C_m
+C^n\) after division, with the exponential base independent of \(m\). The remaining
+unmarked gas contributes the deletion ratio for the marked set and its neighbors,
+bounded by \(2^{B(m+n)}\). Its limit exists by~\eqref{eq:gas}. The terms with \(n\ge1\)
+sum to \(O_m(\lambda)\|F\|_{4,0}\). With \(n=0\) the deletion ratio is
+\(1+O_m(\lambda)\) by~\eqref{eq:gas}, and the marked expectation differs from the free
+one by \(O_m(\lambda)\|F\|_{4,0}\) by~\eqref{eq:cell}. These arguments prove
+\eqref{eq:local} with a common coupling for every fixed finite list.
+
+The limiting local functionals are compatible positive expectations and have \(L^{4/3}\)
+densities on every bounded region by duality. Euclidean invariance follows by changing
+the exhaustion, since the underlying covariance and Wick definition are invariant. The
+law is also invariant under \(X\mapsto-X\). Reflection positivity follows by taking
+reflection-symmetric regions. For the free Gaussian it follows from the factored kernel
+\(e^{-(t+s)\omega(p)}/(2\omega(p))\) across the reflection, \(\omega(p)=\sqrt{1+p^2}\),
+by Gaussian exponentiation or Wick expansion. The density is a product of reflected half
+weights. The Wick integrals on a half are measurable there by interior approximation and
+the vanishing of the boundary strip in the Wick norm. Approximation and~\eqref{eq:cell}
+pass reflection positivity to these weights, then~\eqref{eq:local} gives the limit. In
+particular
+\(\mathbb E_\lambda Z_2(h)=c(\lambda)\int h\)
+with \(|c(\lambda)|\le C\lambda\), by translation invariance and~\eqref{eq:local} for a
+fixed unit integral test. This gives the vacuum scalar bound used in the theorem.
+
+\subsection{The positive energy inequality}\label{sec:A.2}
+
+We spell out a short reflection-space argument for this particular use. Complete
+positive-time smooth compact cylinder polynomials modulo null vectors for \(\langle
+F,G\rangle=\mathbb E_\lambda[\overline{\Theta F}G]\), with time reflection \(\Theta\).
+Translations up by \(t\ge0\) and sideways by \(u\) give \(T(t,u)=e^{-tH-iuP_{\mathrm{sp}}}\)
+for strongly commuting \(H\ge0,P_{\mathrm{sp}}=P_{\mathrm{sp}}^*\). Indeed the upward shifts are
+symmetric, and iterating \(\|T(t,0)F\|^2\le\|F\|\|T(2t,0)F\|\) with the ordinary \(L^2\)
+bound on the last norm proves contraction. Continuity follows from~\eqref{eq:local} on
+compactly supported tests. Spatial shifts are unitary. The spatial convention translates
+a smear by \(h(x)\mapsto h(x-u)\).
+
+We verify \(H\ge |P_{\mathrm{sp}}|\) to make explicit the use of rotations. For polynomials
+supported strictly inside the upper half-plane let \(F_\alpha\) denote rotation by
+\(\alpha\) in the \((t,u)\) plane, and \(B F=\partial_\alpha F_\alpha|_0\). These
+vectors are smooth by~\eqref{eq:local}. On a common interval \(|\alpha|<a\) of
+admissible rotations the scalar product \(\langle
+F_\alpha,F_\beta\rangle=h(\alpha+\beta)\), since reflection reverses rotations. Thus
+\(h^{(2n)}(2\alpha)=\|\partial_\alpha^n F_\alpha\|^2\ge0\). For \(0<r<a\), Taylor's
+formula at zero through order \(2n+1\) at \(\pm r\) gives
+\[
+ \|B^nF\|^2\le (2n)!\,[h(r)+h(-r)]/(2r^{2n}),
+\]
+since the even terms and the two remainders are nonnegative. The class of tests
+admitting one fixed small \(a\) has dense linear span. If a vector is orthogonal to it,
+its pairing with \(T(t,0)F\) for any compact positive-time polynomial vanishes for all
+sufficiently large \(t\), then for every \(t>0\) by analyticity of the contraction
+semigroup, then at zero.
+
+Write \(\xi=(e,p)\) for the joint spectrum, \(X_b=p\partial_e+e\partial_p\) for the
+generator of boosts, \(\beta_s\) for its flow, and \(\mu_{FG}\) for the joint spectral
+measure between \(F,G\). Differentiating
+\(\langle F_\alpha,T(t,u)G\rangle=\langle F,T(R_\alpha(t,u))G_\alpha\rangle\)
+at \(t>0,\alpha=0\) gives for smooth compact spectral tests \(h_0\)
+\begin{equation}\label{eq:boost}
+ \mu_{BF,G}(h_0)-\mu_{F,BG}(h_0)= i\,\mu_{FG}(X_b h_0).
+\end{equation}
+Indeed \((-u\partial_t+t\partial_u)e^{-te-iup}=i X_b e^{-te-iup}\). To pass from these
+transforms to~\eqref{eq:boost}, keep \(t>0\) and continue \(t\) to \(t+iv\) using
+holomorphy. The needed spatial moments exist by spatial smoothness. Fourier uniqueness
+in \(v,u\) for the exponentially damped distributions gives the identity, and the
+damping can be removed on compact tests.
+
+The function \(s\mapsto\mu_{FG}(h_0\circ\beta_s)\) is real analytic for the dense class
+above. Iterate \eqref{eq:boost} on \(h_0\circ\beta_s\). Its \(n\)-th derivative is
+bounded by
+\(\|h_0\|_\infty\sum_j\binom nj\|B^j F\|\|B^{n-j}G\|\le C_{FG}\|h_0\|_\infty
+n!(n+1)(2/r)^n\).
+If \(h_0\) is supported strictly in \(e<0\), the function vanishes for small \(s\),
+hence for all real \(s\). Using a countable cover by boosted negative-energy open sets
+proves the spectral inequality. This argument constructs no field on a null line.
+
+\subsection{Slice calculation and the form limit}\label{sec:A.3}
+
+Take \(\widehat h(p)=\int e^{-ipx}h(x)dx\). The Gaussian sharp-time variables \(X_t(h)\)
+for smooth compact spatial smears exist in every finite \(L^q\) by the line covariance
+\(e^{-|t-s|\omega}/(2\omega)\). Approximation from positive times, \eqref{eq:local} and
+Hölder give the corresponding vectors and products at time zero. For \(F=\prod_i
+X_0(f_i)\), \(G=\prod_j X_0(h_j)\), a hat on a slot denotes omission. Then
+\begin{equation}\label{eq:slice}
+ \langle F,H G\rangle_{\mathrm{form}}
+  =\tfrac12\sum_{ij}\int \overline{f_i(x)}h_j(x)\,dx\,
+          \mathbb E_\lambda[\overline{F_{\hat i}}G_{\hat j}].
+\end{equation}
+In fact \(\langle F,(1-e^{-tH})G\rangle/t\) is the ordinary expectation of the product
+of increments, conjugating the first, divided by \(2t\), by reflection and stationarity.
+The free line increments divided by \(\sqrt t\) converge jointly with every fixed finite
+set of Gaussian coordinates to Gaussian noise independent of the original field, with spatial
+covariance given by the \(L^2\) pairing. The covariance limit follows from the displayed line
+covariance. Mixed covariances tend to zero first on smooth bulk smears by
+differentiation, then on all coordinates by density and bounded norms. For the local
+interacting law approximate its \(L^{4/3}\) density by bounded continuous cylinders,
+using uniform free polynomial moments. Expanding both products of increments, all terms
+with more than two increments vanish after division by \(t\). This gives
+\eqref{eq:slice}, including form membership by spectral monotone convergence. Spatial
+differentiation replaces one ket profile at a time by \(p\widehat h_j(p)\) in
+\(P_{\mathrm{sp}}G\). Schwartz smears follow by spatial cutoffs and summation of the
+single-cell
+estimates, also for~\eqref{eq:slice} applied to differences.
+
+Set \(\ell_h=C(\delta_0\otimes h)\), with spatial transform \(e^{-|t|\omega}\widehat
+h/(2\omega)\). The Gaussian shift identity in the limiting law is
+\begin{equation}\label{eq:shift}
+ \mathbb E_\lambda[X_0(h)Y]
+   =\mathbb E_\lambda[D_{\ell_h}Y]
+       -\lambda\,\mathbb E_\lambda[Z_3(\ell_h)Y]/6.
+\end{equation}
+It holds for the polynomials used here, also with a smeared Wick power or its shift
+derivatives. First use a bounded region, with the last smear restricted there. The
+derivative of \(Z_j(w)\) in a smooth direction \(\ell\) is \(j Z_{j-1}(w\ell)\). This
+follows from the smoothed Wick polynomial and the Wick moment bound. The integration by
+parts passes to the exponential by truncation using~\eqref{eq:cell} and ordinary
+Gaussian moments at finite volume. Mollify the line and then use its covariance
+and~\eqref{eq:local}. For the volume limit the tails for \(\ell_h\) are summable in the
+unit-cell bounds, by the massive kernel or its spatial Fourier formula. This proves
+\eqref{eq:shift}.
+
+Let \(d\rho(k)=dk/(4\pi k)\), \(k>0\). On ordinary bosonic Fock products of profiles in
+\(C_c^\infty(0,\infty)\) define \(\widetilde V\) by choosing four labelled slots, \(l\)
+on the left and \(r=4-l\) on the right with \(1\le l\le3\), pairing the remaining slots
+by all bijections in \(d\rho\). Integrate the active profiles, conjugating the left,
+against
+\[
+ 2\pi\delta(\textstyle\sum_{\mathrm{left}} k_i-\sum_{\mathrm{right}}k_j)
+                                  \prod_{\mathrm{active}} d\rho(k_i).
+\]
+Sum over all choices. For Fock products \(u,v\) form the slice products \(F_R,G_R\)
+using the respective spatial transforms \(f(p/R)\) of the profiles, \(R\to\infty\).
+Write \(T=d\Gamma(1/k)\). We claim
+\begin{equation}\label{eq:firstmoment}
+ \lim_{R\to\infty} 2R\langle F_R,(H-P_{\mathrm{sp}})G_R\rangle
+       =(1+\lambda c(\lambda)/2)\langle u,Tv\rangle
+                         +2\lambda\widetilde V(u,v).
+\end{equation}
+
+For the scaled smear
+\(h_R\),
+\[
+ |\ell_{h_R}(z)|\le C_M(1+R|z|)^{-M},\qquad
+ |\ell_{p h_R}(z)|\le C_M R(1+R|z|)^{-M}
+\]
+for every fixed \(M\), by rescaling and integrating by parts on the profile support away
+from zero. In the second expression \(p\) denotes the Fourier multiplier. For a weight
+dominated by \(C_M R^\alpha(1+R|z|)^{-M}\) for all \(M\), the smeared \(Z_j\) has norm
+in each fixed finite \(L^q\) at most \(C_q R^{\alpha-2}(1+\log R)^{j/2}\) for \(j\le3\).
+Rescale the free squared norm with kernel \(j!C(z-z')^j\), use the log bound and
+Gaussian moments, then~\eqref{eq:local} on a fixed neighborhood and summable tails
+outside. The ordinary slice factors have uniformly bounded moments by the free line norm
+and the same localization, since \(h_R(x)=R h(Rx)\). These estimates also apply to
+conjugated profiles. There is no requirement that their constants be uniform in the
+number of external tests.
+
+Remove ordinary slots with~\eqref{eq:shift}. Contractions among the ordinary slots occur
+only across the pairing because all Fourier supports on a given side have the same sign.
+Free contractions tend to the inner product in \(d\rho\) by scaling. Each new ordinary
+interaction insertion costs \(O(R^{-2}(1+\log R)^{3/2})\) by Hölder if left unexpanded.
+Thus the ordinary moments tend to the free permanents. Apply \eqref{eq:shift}
+specifically to each differentiated ket in \(2R\langle F_R,P_{\mathrm{sp}} G_R\rangle\)
+before taking limits. Combined with~\eqref{eq:slice}, the free contraction leaves on
+that pair the measure
+\[
+ R(1-p/\omega)\,dp/(2\pi)\longrightarrow d\rho(k)/k,\qquad p=Rk.
+\]
+The spectator moments are common to the two terms, so no error of order \(R^2\) times
+their convergence error occurs. The remaining contribution is
+\[
+ (2R\lambda/6)\sum_j
+   \mathbb E_\lambda[\overline{F_R}(G_R)_{\hat j} Z_3(\ell_{p h_{j,R}})].
+\]
+While removing ordinary slots from this expression, any second interaction insertion
+costs \(O(R^{-2}(1+\log R)^3)\) including the displayed prefactor, by the bounds above.
+Each derivative on the distinguished Wick cube only adds another localized factor
+\(\ell\). Its remaining expectation is zero by field symmetry unless one or three
+derivatives struck the cube.
+
+One derivative gives three choices and the remaining Wick square contributes
+\(c(\lambda)\). Only an opposite profile can pair. Its line factor after the time
+integration is
+\(R p\,dp/(4\omega^3\,2\pi)\to d\rho(k)/(2k)\), before the prefactor
+\(2(\lambda/6)3c(\lambda)\). Three derivatives give \(3!\). Relative to the four line
+measures and the conservation delta, the distinguished ket contributes
+\(2k_j/\sum_{\mathrm{four}}k_i\) after pulling out \(2\lambda\). Indeed the time
+integral is
+\(2/\sum\omega_i\), the spatial delta scales by \(R^{-1}\), and the differentiated ket
+contributes \(p_j\). Summing over distinguished ket choices gives one by conservation.
+Each remaining ordinary pairing occurs once for each active choice by removing
+undifferentiated slots in a fixed order. Compact positive profile supports justify the
+limits after eliminating the delta variable. This proves \eqref{eq:firstmoment}
+including its polarization.
+
+By Appendix~\ref{sec:A.2} the right side of~\eqref{eq:firstmoment} is nonnegative on every finite
+linear combination with equal bra and ket. Disintegrate by \(a=\sum k_i\). The measure
+is \(d\rho(a)d\nu_n\), \(T=d/a\). The form \(2a\widetilde V\) has exactly
+\eqref{eq:interaction} in each fiber. Indeed the two active totals carry
+\(d\rho(p_1)d\rho(p_2)\,2\pi\delta(p_1-p_2)=d\rho(p_1)/(2p_1)\) after integration.
+Rescaling to fractions gives the factor \(1/p\) in~\eqref{eq:interaction}. The labelled
+choices on normalized symmetric functions give \(\sqrt{(s+l)!(s+r)!}/(s!\,l!\,r!)\),
+since a product of creations is \(\sqrt{n!}\) times the symmetrized tensor. Finite
+products approximate compact interior functions on compact total bands in the kinetic
+norm at each fixed degree, by tensor approximation and symmetrization. Bound
+\eqref{eq:block} then passes \eqref{eq:firstmoment} to those tests. Testing a common
+total profile times an arbitrary finite-degree fiber test gives
+\[
+          (1+\lambda c(\lambda)/2)d+\lambda V\ge0.
+\]
+Fix one small positive \(\lambda\) from Appendix~\ref{sec:A.1} with \(1+\lambda c(\lambda)/2>0\).
+This supplies the finite \(C_*=(1+\lambda c(\lambda)/2)/\lambda\) used in
+Section~\ref{sec:2} for \emph{all} degrees. For the choice \(b=1+g c(g)/2\) shrink
+\(g_0\) also to fit \eqref{eq:operator}. The argument neither sets \(c(g)=0\) nor
+identifies the bare coefficient with the pole mass.
+
+The only use of~\eqref{eq:firstmoment} in the spectral theorem is this form inequality.
+A first-moment limit on high-momentum tests gives no statement about the range of a
+physical wave operator.
+
+\section{Translations in the weakly coupled Euclidean vacuum}\label{sec:B}
+
+We use the reflection space of Appendices~\ref{sec:A.1}--\ref{sec:A.2} with the
+infinite-volume law obtained
+there, the interaction \(gZ_4/24\), the reference mass one and vacuum energy zero. All
+cutoffs in~\eqref{eq:operator} are on the \emph{translation representation}. We do not
+assert that any finite cutoff in~\eqref{eq:operator} is a local field theory. The
+argument here can be checked independently of the limiting absorption argument. It gives
+the physical interpretation of its uncut operator.
+
+\begin{comparison}
+For all sufficiently small real \(g>0\), with \(b=1+g c(g)/2\), the two translation
+generators of this reflection space are unitarily equivalent, including their vacuum, to
+the direct integral specified in Section~\ref{sec:1} with \(L=1\).
+\end{comparison}
+
+The scalar \(c(g)\) in this identity is fixed by the vacuum. We prove the identity by
+comparing separated Schwinger functions, controlling the remainder in complex coupling,
+and testing totality on both sides.
+
+\subsection{Half-disk control of the Euclidean functions}\label{sec:B.1}
+
+Use \(q\) external points at strictly increasing times and real spatial positions in a
+compact box. Denote their moment by \(S(g,\mathbf x)\), with \(\mathbf x\) the
+successive spatial gaps. The assertions about point values below concern distinct times.
+Start with compactly mollified points. There is a fixed \(r>0\), independent of the
+number of points and gaps, for which the normalized expectations extend holomorphically
+to \(\Re g>0,\ |g|<r\). The point limit exists there, is continuous in real positions,
+and for \(N\ge1\)
+\begin{equation}\label{eq:euclidean}
+ \left|S(g,\mathbf x)-\sum_{j<N}s_j(\mathbf x)g^j\right|
+       \le C^{N+1}N! |g|^N,\qquad |s_j(\mathbf x)|\le C^{j+1}j!.
+\end{equation}
+Here \(C\) may depend on the observable, time gaps and spatial box. The same facts hold
+for \(c(g)\). The coupling radius, unlike these constants, must work simultaneously for
+all observables.
+
+We justify the statements in detail. The gas proof in Appendix~\ref{sec:A.1} works for arbitrary
+complex cell activities \(u_i\) of sufficiently small \(\sup_i\|u_i\|_{p,0}\) for a
+single finite \(p\) (take \(p\ge4p_0\)). For a perturbation \(v_i\) on the same cells
+with small \(\sum_i\|v_i\|_{p,0}\), the quotient \(Z(u+v)/Z(u)\) is bounded and analytic
+on a common smaller ball in these two norms. In fact change one site at a time. Its
+ratio in~\eqref{eq:gas}, before versus after the change, has the same denominator
+\(Z(Y\setminus i)\), and both single-site ratios are within \(1/2\) of one. The
+difference of those ratios is bounded by \(C\|v_i\|_{p,0}\), by linearity at that site
+and the uniform bound on a larger ball. Multiplying gives a bound
+\(\exp(C\sum_i\|v_i\|_{p,0})\). For fixed sites the limits of ratios follow from the
+series proof of~\eqref{eq:gas}, and tails in the perturbations are uniformly negligible.
+The estimates also give the derivative bounds of this analytic map at interior points.
+For instance the norm of its homogeneous Taylor map of degree \(j\) is at most
+\(C^{j+1}\) by the one-variable Cauchy estimate and polarization, since \(j^j/j!\le
+e^j\). These arguments can first be used on finite sets with constants independent of
+the finite set. The limits of Taylor coefficients for fixed bounded directions follow by
+Cauchy integration, using the same ratio limits for the perturbed activities. It
+suffices that the unmarked arrays and the perturbation directions converge at each site,
+uniformly bounded in the first norm and with summably dominated marked tails in the
+second. In this statement the single-site limits in~\eqref{eq:gas} follow by the same
+dominated recursion even for different activities at every site.
+
+Use \(u_i=e^{-g V_i}-1\) with \(V_i\) as in Appendix~\ref{sec:A.1}. On the half disk
+\(\|u_i\|_{p,0}\le C_p |g|\), by the integral first-order remainder and~\eqref{eq:cell}
+with \(\Re g\) in the exponential. For \(j\ge1\) its \(j\)-th normalized derivative has
+norm at most \(C^{j+1}j!\), by \(\|V_i\|_{2pj,0}\le C_p j^2\), the lower-tail bound, and
+\(j^{2j}/j!\le e^{2j}j!\). The radius can thus be fixed with \(u\) in the interior of
+the small activity ball.
+
+For the external fields introduce formal source variables \(t_i\), retaining only powers
+at most one in each. Gaussian translation by \(\sum_i t_i C h_i\), with \(h_i\) the
+mollifiers, gives the free Gaussian pairing exponential times \(Z(u+v)/Z(u)\). In the
+shifted polynomial replace \({:X^4:}\) by
+\(\sum_{a=0}^4\binom4a Z_{4-a}(\sum_i t_i C h_i)^a\), and let \(v\) be the difference
+between shifted and original exponential activities, coefficientwise in the source
+variables. This follows by finite-order Gaussian integration by parts, requiring no
+nonpolynomial source in the limit. Every nonempty source coefficient and its normalized
+\(j\)-th \(g\)-derivative in cell \(U\) are bounded in free \(L^p\) by
+\[
+ C_q^{j+1}j!\ e^{-c\,\operatorname{dist}(U,K_0)}
+\]
+where \(K_0\) is a compact neighborhood of the external points. Indeed the potentials
+converge in each finite local \(L^s\) with this decay by the log bound. Products used as
+Wick smears are controlled by Hölder, the variance formula with kernel
+\((4-a)!C^{4-a}\), and the finite chaos moment bound. After extracting a fixed source
+coefficient, one has the original exponential, at most \(q\) marked polynomial factors
+and powers of \(g\) of degree at most \(q\). Ordinary differentiation of the exponential
+is estimated as for \(u_i\), reserving a fixed Hölder factor for the marked products.
+These estimates are uniform in the point mollification and give convergence by the local
+log integrability. For a Wick square cancel the mutual free contraction of two source
+labels before coalescing their centers, then average with a fixed unit-integral test.
+The same estimates apply.
+
+For clarity about composition, one may take independent scalar directions for the
+finitely many marked coefficient arrays in \(v\) and extract their multilinear
+coefficients at zero. Each term of normalized order \(N\) in the composition is bounded
+by a fixed exponential in \(N+q\) times \(\prod j_i!\le N!\), with at most \(N+q\)
+arguments of the Taylor maps. Unmarked increments have strictly positive derivative
+order. Thus the number of ordered compositions, choices of marked labels and placements
+is at most \(C_q^{N+1}\). This proves a normalized derivative bound \(C_q^{N+1}N!\)
+without reducing the coupling radius for the marks. The finite-volume bounds,
+coefficient limits at zero and Taylor formula along the radius give
+\eqref{eq:euclidean}. It also gives uniform bounds for \(N=0\) in the sense of a bounded
+function. At zero the coefficients are the normalized Wick graphs. Each integrated
+quartic vertex has four labelled ports, no self-contraction and factor \(-1/4!\), with
+an overall \(1/j!\) at order \(j\). Vacuum components cancel in the quotient. For a
+Wick-square mark disallow its own self-pairing. At each fixed order the integrals are
+absolutely convergent. Assign unit cells to integrated vertices, use Hölder on their
+product with a finite exponent equal to the number of edges to integrate the local log
+powers, and keep exponential decay on a forest rooted at external points to sum the
+cells. This also proves the coefficient formula after removing the mollifiers and taking
+infinite volume.
+
+For \emph{real} positive \(g\), \(S\) is real analytic in the spatial gaps with local
+bounds uniform in that coupling interval. Insert a reflection line in the chosen time
+gap. The products on either side define reflected vectors by mollification since their
+reflected Gram entries have distinct times and the joint limits just proved are
+continuous. Keep half the gap for a translation between two such buffered vectors.
+By Appendix~\ref{sec:A.2} the intervening semigroup permits an imaginary spatial displacement
+smaller in magnitude than that remaining time. The vector norms are uniformly bounded by
+their reflected moments. This proves a uniform strip estimate in each gap separately
+with the others real on a compact box. On a smaller box rescaled to \([-1,1]^{q-1}\),
+the tensor Chebyshev coefficients of \(S\) consequently satisfy
+\[
+ |S_k(g)|\le C e^{-a|k|_1}\qquad(g>0).
+\]
+Shift the cosine integration contour in the coordinate of maximal frequency, using
+\(\max k_i\ge |k|_1/(q-1)\). For \(q\le1\) there is nothing to vary.
+
+We need a little analyticity even near the imaginary coupling axis. For complex \(g\)
+the coefficients at real positions are bounded by \(C\) by~\eqref{eq:euclidean}. Write
+\(\eta_g=\Re g/|g|\). On the upper quadrant of the half disk the harmonic function
+\(1-2\arg g/\pi-\Re g/r\) is zero on the imaginary side, at most one on the real side,
+and nonpositive on the outer arc by concavity of cosine. For \(|g|<r/\pi\) it is at
+least \(\eta_g/\pi\). Apply the maximum principle to \(\log(|S_k|/C)\) plus \(a|k|_1\)
+times this function, using also \(\epsilon\log(|g|/r)\) and sending \(\epsilon\) to zero
+to handle the origin. Reflect the argument in the lower quadrant. We obtain
+\[
+ |S_k(g)|\le C e^{-a\eta_g |k|_1/\pi}.
+\]
+The series represents the original continuous function on the real box by cosine
+uniqueness. Since \(\arccos\) is analytic near zero, it extends \(S\) to a complex
+spatial polydisk about zero of radii \(c_q\eta_g\), with bound \(C_q\eta_g^{-(q-1)}\).
+Its derivatives there at zero are holomorphic in the open smaller half disk.
+
+\subsection{The ordered Fock expression}\label{sec:B.2}
+
+On the full bosonic Fock space over \(d\rho(k)\) let \(A_+=d\Gamma(k)\),
+\(T=d\Gamma(1/k)\), \(\mathcal D\) the space with squared norm \(\mathcal D_0=1+A_++T\),
+and \(o\) the vacuum. The form \(\Phi=a^*(1)+a(1)\) is bounded from \(\mathcal D\) to
+its pivot dual. Indeed Cauchy--Schwarz on one slot with the annihilation coefficient
+\(\sqrt n\) gives
+\[
+ \|a(1)u\|^2\le\left(\int\frac{d\rho(k)}{k+1/k}\right)(A_++T)[u].
+\]
+Define
+\begin{equation}\label{eq:generators}
+ L_g=T/4+g\big(\widetilde V/2+c(g)T/8\big),\quad
+ H_g=A_++L_g,\qquad P_g=A_+-L_g .
+\end{equation}
+For real \(g>0\) this is exactly the uncut direct integral by~\eqref{eq:interaction}
+and~\eqref{eq:firstmoment}, including the closure of the full form with its kinetic
+term. In fact \(A_+=a\) off the vacuum, and \(4aL_g=K_1\). Compact total bands exhaust
+the space. On compact bands simple tensors in total and interior fractions are a form
+core by the definition of the fiber closure and~\eqref{eq:block}. Approximate these at
+finite degree by products of single-line tests in the kinetic norm. On \(\mathcal D\)
+the block estimate for \(\widetilde V\) from \(\mathcal D\) to \(\mathcal D'\) is \(\le
+C(1+n)\) by~\eqref{eq:block} and the factor \(1/(2a)\). Also \(\mathcal V=\widetilde
+V+C_* T/2\ge0\) by Appendix~\ref{sec:A.3}. The completed form norm with square \(\mathcal
+D_0+\mathcal V\) defines the common domain for complex couplings in the open half disk.
+Closability of the sum \(\mathcal D_0+\mathcal V\) follows as in~\eqref{eq:form} on
+finite-degree tests. The vacuum terms are as usual zero for \(A_+,T,\mathcal V\).
+
+For successive gaps \(t>0,x\) put \(u=t-ix,\ v=t+ix\). The expression to compare with
+\(S\) is
+\begin{equation}\label{eq:ordered}
+ F(g,\mathbf x)=
+ \langle o,\Phi\, e^{-v_1 A_+-u_1L_g}\Phi\cdots
+                    e^{-v_{q-1} A_+-u_{q-1}L_g}\Phi\,o\rangle.
+\end{equation}
+Time ordering here corresponds to \(e^{-tH_g-ixP_g}\). For real \(g\), the positive gaps
+give bounded maps \(\mathcal D'\to\mathcal D\) by energy smoothing. The joint spectral
+inequality \(|P_g|\le H_g\) also gives spatial analyticity about each real gap.
+
+We establish the half-disk estimates for~\eqref{eq:ordered}. With \(K'=1+v A_++u L_g\),
+write \(L_g=\gamma(g)T+(g/2)\mathcal V\), where \(\gamma=1/4+gc(g)/8-g C_*/4\). Reduce
+the common radius to make \(\Re \gamma\ge1/8,\ |\Im\gamma|\le1/8\). For \(|x|\le c
+t\eta_g\) complex and small absolute \(c\), \(\Re K'\) controls \(c_t(\mathcal
+D_0+\Re(g)\mathcal V)\), and \(|\Im K'|\le(C/\eta_g)\Re K'\) in forms. On rays
+\(\zeta=s\exp(\pm i(\pi/2+c'\eta_g))\), \(s\ge0\), rotate the form sum by
+\(\mp2c'\eta_g\) for small \(c'\). The real part retains half the lower bound and gains
+\(c''s\eta_g\). Coercive inversion gives
+\[
+ \|(\zeta+K')^{-1}\|_{\mathcal D'\to\mathcal D}\le C_t/\eta_g.
+\]
+Integrate \(e^{\zeta+1}(\zeta+K')^{-1}d\zeta/(2\pi i)\) up the lower ray to zero and out
+along the upper one. Its norm is bounded by \(C_t/\eta_g^2\). The rays can be fixed
+locally and deformed by exponential decay, using the same rotated estimates in the
+intervening sector. This gives holomorphy by the inverse rule on the common form domain.
+For real coupling and real spatial gaps near zero it is the factor in~\eqref{eq:ordered}
+by scalar residues. For \(g=0\) the free resolvent on those rays has norm \(C_t\)
+independent of the opening for \(|x|\le c t\), directly by its diagonal formula.
+
+For the expansion let \(Y=u(\widetilde V/2+c(g)T/8)\). Write \(R_g=(\zeta+K')^{-1}\) and
+\(R_0\) for its free value. On a finite-sector dual input the identity
+\(R_g=R_0-g R_g Y R_0\) is exact. Indeed \(R_0\) preserves the sector list and \(Y R_0\)
+is a dual vector by~\eqref{eq:block}. Expand the entire string under the contours from
+the vacuum on the right, stopping at \(N\) insertions in total. At insertion \(i+1\) the
+number of lines so far is at most \(q+2i\), hence the product of the block costs for
+\(j\) insertions is at most \(C_q^j j!\). The placements among fixed gaps and the two
+choices of perturbation cost at most \(C_q^{j+1}\). Only a fixed number of full
+resolvents is left, at most one per gap. Free resolvents need no angle loss. Expanding
+\(c(g)^l\) in the lower orders by~\eqref{eq:euclidean} costs at normalized order \(h\)
+at most \(C^{h+l+1}h!\), by the composition count. Use \(j!(N-j)!\le N!\). Thus on
+\(|x_i|\le c t_i\eta_g\)
+\begin{equation}\label{eq:remainder}
+ \left|F(g,\mathbf x)-\sum_{j<N} f_j(\mathbf x)g^j\right|
+       \le C_q^{N+1} N! |g|^N \eta_g^{-m_q}.
+\end{equation}
+There is no factor \(\eta_g^{-N}\). The coefficients \(f_j\) themselves are analytic on
+a fixed complex box about zero with bound \(C_q^{j+1}j!\) by free contours of fixed
+opening. This construction uses only finitely many sectors at each coefficient, never a
+uniform Neumann series in the number of lines.
+
+\subsection{Harmonic zero modes and the graph change of variables}\label{sec:B.3}
+
+We show \(s_j=f_j\) on a real box about zero for all \(j\). Work at fixed order. In an
+ordinary connected Wick graph with external leaves, keep just the edges on simple paths
+between distinct leaves. Each connected component has at least two leaves by parity and
+vacuum cancellation. Every removed piece attaches to the retained graph at only one
+vertex. One way to verify this is to form the tree of cut vertices and maximal
+nonseparable blocks, with bridges treated as blocks. This tree is obtained by
+successively splitting at cut vertices. In its subtree spanned by the leaves each
+traversed block is retained in full. In a nonseparable block every edge lies on a simple
+path between two specified distinct entrances. Subdivide the edge and add a vertex
+joined to both entrances. There are two internally disjoint paths between the new
+vertices, since a one-vertex separator would separate the entrances from the edge in the
+original block. This follows from the two-path case of the vertex cut theorem, or by
+splitting vertices into unit-capacity in/out pairs and augmenting a flow twice. Bridges
+and a block of two parallel edges give the assertion directly.
+
+At the root of a removed piece the number of removed ports is even by counting degrees,
+and at least two retained ports are needed. Exactly two ports are removed. With the root
+considered as a Wick-square mark the discarded graph is precisely a term in \(c(g)\),
+including nested attachments. No self-contraction is allowed. Every component must meet
+the mark and a component cannot meet just one of the two ports by parity. Conversely
+inserting any such graph at a retained bivalent vertex reconstructs a discarded part.
+Distributing the labelled integration vertices among the retained graph and the various
+attached graphs cancels the multinomial against the exponential factorial. Choosing two
+retained ports gives \(\binom42\), so the effective bivalent weight is \(-g c(g)/4\)
+with two labelled ports, understood coefficientwise. The other vertices have the
+original \(-g/4!\). On a piece attached at a single vertex the harmonic extension of its
+root value is constant by uniqueness of the Dirichlet solution. Every edge drop on such
+a piece therefore vanishes identically. These graphs give the harmonic zero-mode
+contribution before any change to positive edge momenta.
+
+On a retained graph write \(U_i=t_i-i x_i,\ V_i=t_i+i x_i\) at the external
+\emph{points}, with \(u,v\) their successive differences. First take small imaginary
+spatial displacements, so both boundary lists are real and strictly increasing. Give
+each edge a Schwinger variable \(\alpha_e>0\) in the heat formula in Appendix~\ref{sec:A.1}.
+Write \(D_I\) for the interior Dirichlet matrix of the graph with conductances
+\(1/\alpha_e\), with \(h\) interior vertices. It is positive definite because every
+component meets the boundary. Extend \(U,V\) harmonically to the interior. Integrating
+over the original two real coordinates of every interior vertex by completing squares
+gives
+\begin{equation}\label{eq:graph}
+ \int \prod_e\frac{e^{-\alpha_e}\,d\alpha_e}{4\pi\alpha_e}
+   \frac{(4\pi)^h}{\det D_I}
+   \exp\left[-\sum_{e=ij}
+      \frac{(U_i-U_j)(V_i-V_j)}{4\alpha_e}\right].
+\end{equation}
+This equality starts at real spatial positions. The reduced boundary form is a sum of
+pair differences with nonnegative conductances. Indeed eliminating a vertex with
+incident conductances \(a_i\) adds \(a_i a_j/\sum a_i\) to each pair. If the absolute
+imaginary spatial differences are less than half the corresponding time differences, the
+real part of the energy in~\eqref{eq:graph} dominates the energy for real positions zero
+and times halved. The resulting integral is finite by the fixed graph bound
+in Appendix~\ref{sec:B.1}. This proves the holomorphic continuation used here.
+
+For each retained edge the \(U\)-drop is nonzero for almost all parameters. Choose a
+simple path through it between two leaves and make all conductances on that path one and
+those off the path \(\epsilon\). The maximum principle bounds all values and the path
+tends to linear interpolation between distinct endpoints. Thus the rational function
+giving the drop is not identically zero and its zero set is null. The argument would
+fail for the attachments removed above. Conversely a positive directed flow with
+increasing \(U\) and conservation at each internal vertex has every edge on such a path
+by continuation in both directions.
+
+Replace the determinant and harmonic evaluation in~\eqref{eq:graph} by
+\begin{equation}\label{eq:harmonic}
+ \frac{(4\pi)^h}{\det D_I}f(U_{\mathrm{harm}})=
+ \pi^h\int d^h U_I\,
+     \prod_{i\in I_{\mathrm{int}}}\delta\left(
+        \sum_{e=ij}\frac{U_i-U_j}{4\alpha_e}\right) f(U).
+\end{equation}
+Here \(I_{\mathrm{int}}\) indexes the interior vertices. This is the linear determinant
+identity for \(D_I/4\). At fixed \(U\) orient each edge by increasing \(U\) and set
+\(k_e=|\Delta U_e|/(4\alpha_e)\). Its bare logarithmic measure becomes \(d\rho(k_e)\).
+The deltas impose conservation of positive momenta. This substitution in the constrained
+integral is valid first on compact patches with no zero drops. The constraint map before
+the change has full rank in the interior times. Afterwards it has full rank in the edge
+momenta since the incidence matrix with boundary rows removed has independent rows
+(extend a row dependence by zero at the boundary). One can smooth the deltas by
+approximate identities in the constraint coordinates on each such patch and perform the
+ordinary change of variables, then use the two linear eliminations. Exhaust the patches
+by nonnegative cutoffs. Ties of nonadjacent times cost zero in the new representation
+because the interior times now have Lebesgue measure in each ordering. The edge
+exponential becomes
+\begin{equation}\label{eq:edge}
+              \exp[-\Delta U_e/(4k_e)-k_e\Delta V_e].
+\end{equation}
+Conservation cancels all interior \(V\)-values in the sum of exponents. Between two
+consecutive external times the total of the crossing momenta is constant, giving the \(v
+A_+\) factor of~\eqref{eq:ordered}. Propagation in \(U\) is by \(T/4\).
+
+Each interior constraint carries \(\pi\delta\) in~\eqref{eq:harmonic}, half the kernel
+\(2\pi\delta\) in \(\widetilde V\). At a quartic vertex, choosing \(r\) incoming ports
+from four and dividing by \(4!\) gives \(1/(r!(4-r)!)\). This gives the perturbation
+\(-g\widetilde V/2\). At a bivalent vertex there are two choices of the incoming port.
+With the weight \(-gc(g)/4\) and \(\pi\delta\) this gives \(-gc(g)T/8\), since
+\(2\pi\delta(k-k')\) in \(d\rho(k')\) acts by \(1/(2k)\). Ordering the integration
+vertices cancels the factorial of labelled vertices, or the corresponding factorials
+after shuffling vertex types. Thus the two kinetic contributions combine as
+\[
+ \frac{T}{4}+\frac{g c(g)}{8}T=\frac{bT}{4},\qquad
+ b=1+\frac{g c(g)}{2}.
+\]
+This fixes the zero-mode renormalization with no free zero-mode degree of freedom. No
+internal vertex can create out of the vacuum or absorb a nonempty configuration into it.
+The next subsection passes from coefficient identities to equality at real coupling.
+
+To check agreement with the coefficients from the resolvents in Appendix~\ref{sec:B.2}, first
+project every line to \([1/M,M]\) in the finite list of sectors reached at the chosen
+order. The insertions are bounded there. The coefficient under an exponential contour is
+the ordered integral of its insertions separated by free propagation. For diagonal free
+entries this follows by the Laplace transform of the integral of exponentials on the
+simplex of successive lengths, which is the product of the shifted inverses. The shift 1
+cancels the outside factor \(e\), and scaling the simplex to the \(u\)-gap absorbs the
+\(u\) at each insertion. This identity also follows for bounded operators by iterating
+the differentiated exponential formula. An annihilation chooses one open slot and a
+creation appends one. Keeping the tensor symmetric on every slice therefore pairs each
+directed edge once with its \(d\rho\) integral, including parallel lines. The
+coefficient for a vertex with spectators is the labelled count of Appendix~\ref{sec:A.3}. These
+are exactly \eqref{eq:harmonic}--\eqref{eq:edge} with the line cutoffs. At fixed order
+the projections converge strongly on \(\mathcal D,\mathcal D'\) and commute with free
+propagation. The free contour bounds allow the removal in every finite product. In the
+graph integrals at real ordered \(U,V\) the absolute integrands increase to the uncut
+ones after removing scalar coefficients. Thus the coefficient comparison passes to the
+limit. Equality holds on the small imaginary displacement box, and hence on the real box
+by holomorphic uniqueness in each variable.
+
+\subsection{From coefficients to equality at real coupling}\label{sec:B.4}
+
+We use \eqref{eq:euclidean} and~\eqref{eq:remainder} to control the spatial derivatives
+of the Euclidean remainder by finite differences. For fixed gaps put \(D_*(g,\mathbf
+x)=S-F\). On a box of complex spatial radii \(c_q'\eta_g\) about zero this is
+holomorphic and bounded by \(C\eta_g^{-m}\) by
+Appendices~\ref{sec:B.1}--\ref{sec:B.2}. On the real
+part of this box choose \(N=\lfloor 1/(2C'|g|)\rfloor\) with \(C'\) large
+in~\eqref{eq:euclidean} and~\eqref{eq:remainder}. By the coefficient identity and
+\(N!\le N^N\),
+\begin{equation}\label{eq:flat}
+               |D_*|\le C\eta_g^{-m} e^{-\delta/|g|}.
+\end{equation}
+This holds for all sufficiently small \(|g|\), with the latter threshold allowed to
+depend on the given gaps. Every fixed spatial derivative at zero satisfies an estimate
+of this kind with a possibly different positive exponent and a larger power of
+\(\eta_g^{-1}\). To verify it, take a tensor forward difference of total order \(j\ge1\)
+with step
+\(h=c''_q\eta_g e^{-\delta/((j+1)|g|)}/(j+1)\). Bound the differences by \(2^j h^{-j}\)
+times \eqref{eq:flat}. The error for the derivative at zero is bounded by \(C_j h\)
+times the maximum of derivatives of order \(j+1\) on that small box, at most
+\(C_j\eta_g^{-m-j-1}\) by Cauchy's inequality. This gives the desired estimate.
+
+For each such derivative write \(w=1/g\). The resulting holomorphic function \(f(w)\) on
+\(\Re w>R\) for large \(R\) is bounded by \(C(1+|w|)^{m'}e^{-\delta'|w|}\), since
+\(\eta_g=\Re w/|w|\). For any \(b'>R\), its integral against \(e^{s w}\) on the line
+\(\Re w=b'\) is analytic in \(|\Im s|<\delta'/2\). For real \(s<0\) shift the line
+indefinitely to the right by rectangles. The bound makes the integral zero. Analytic
+continuation in \(s\) followed by Fourier uniqueness gives \(f=0\). All derivatives at
+zero therefore agree throughout the common smaller coupling half disk by holomorphic
+uniqueness in \(g\). The half-disk radius from Appendices~\ref{sec:B.1}--\ref{sec:B.2} is
+independent of the derivative, the gaps and the number of fields, although the
+exponential constants in~\eqref{eq:flat} were not. For real positive coupling, spatial
+analyticity near every real position on both sides now gives equality
+of~\eqref{eq:ordered} and the Euclidean moments everywhere by continuation.
+
+\subsection{Surjectivity of the comparison map}\label{sec:B.5}
+
+On the Euclidean side, ordered positive-time point strings span a dense subspace. In a
+smeared polynomial away from time zero one may partition the time support into small
+bins and discard terms having two coordinates in the same bin. In the free moments of
+the resulting error each Wick pairing is an integrable product of log kernels in
+separate variables on a compact set. The discarded indicators tend to zero almost
+everywhere. Dominated convergence in the free eighth moment and~\eqref{eq:local} on the
+square bound the interacting second moment and hence the reflection norm. Smooth
+truncation to separated intervals then works by the same reasoning. On separated
+supports the point strings are continuous in reflection norm by their Gram formula, and
+mollification gives their smeared integrals. This proves the density for the space
+defined in Appendix~\ref{sec:A.2}.
+
+Send each such string to its ordered product in~\eqref{eq:ordered} with the initial
+propagation from the origin included, acting on \(o\) from the right. Include the vacuum
+itself. All insertions are forms \(\mathcal D\to\mathcal D'\) with a positive gap to
+their left. The reflected Gram entries agree by Appendix~\ref{sec:B.4} and the adjoint of the
+spatial translation factor. Thus this is an isometry. Its range projection \(P_*\)
+commutes with spatial translations and the time semigroup by translation of the strings,
+using self-adjointness of the latter. Hence it reduces \(H_g,P_g,A_+\).
+
+The string span is dense for the energy form norm on the range. Apply \(e^{-\epsilon
+H_g}\) to Hilbert approximations, then send \(\epsilon\downarrow0\). On this span
+\(e^{-sH_g}\Phi\), \(s>0\), takes values in the range by prepending a point. Pair
+against a complementary form-domain vector, moving the semigroup to that vector and
+taking \(s\downarrow0\) in its energy norm. The energy form norm with 1 added controls
+\(\mathcal D\). Therefore
+\begin{equation}\label{eq:total}
+ \langle w,\Phi v\rangle=0,\qquad
+ v\in P_*\operatorname{Dom}H_g^{1/2},\quad
+ w\in (1-P_*)\operatorname{Dom}H_g^{1/2}.
+\end{equation}
+Conjugate by \(e^{iy A_+}\) and integrate with a Schwartz function whose Fourier
+transform selects an arbitrary \(C_c^\infty(0,\infty)\) profile in the creation sign and
+vanishes in the other sign. This isolates \(a^*(\xi)\) in~\eqref{eq:total}, since
+creation and annihilation give the phases \(e^{iy k}\) and \(e^{-iy k}\). Check on
+finite tensors and extend with the unchanged form estimate for \(\Phi\). Starting with
+\(o\) in the range, this puts every product of creations with these profiles in the
+range, inductively. Each such product is in the energy form core and the complementary
+form domain is dense in the complement. Hence \(P_*=1\). This proves the comparison
+claim. The density of the creation products is what gives surjectivity here.
+
+\paragraph{Band consequence.} For this Euclidean vacuum the translation representation
+therefore satisfies the band result with \(b=1+gc(g)/2\). The symmetric free pair
+measure used in Section~\ref{sec:7} is the one for the isolated mass supplied by part~1
+of the theorem. It remains to construct the local observables and scattering isometries
+in this vacuum and check the detector ranges.
+
+\section{Local observables and two-detector ranges}\label{sec:C}
+
+We verify the additional inputs in Section~\ref{sec:7} for the real weak-coupling vacuum
+of Appendix~\ref{sec:A}. This last step takes place \emph{after} the spectral and
+representation arguments. It uses bounded observables and separated velocities. We give
+the detector calculation on the band directly so it does not require a postulate about
+the shape of the spectrum above the band.
+
+\subsection{Locality of bounded time-zero observables}\label{sec:C.1}
+
+On the reflection space, multiplication at time zero by \(M(h)=\exp(iX_0(h))\) for real
+compact smooth spatial \(h\) is unitary. Indeed it cancels against its reflection in the
+norm, and the opposite exponential gives its inverse. Products with these insertions
+belong to the space by positive-time approximation and~\eqref{eq:local}. One may
+approximate exponentials on the real line by their Taylor polynomials in every fixed
+finite free Gaussian moment, then use \eqref{eq:local}. The Euclidean expectation of a
+string of these unitaries at successive times is the matrix element with the intervening
+positive-time semigroups. This follows by prepending an insertion at zero and
+translating. Spatial position is included in the smear.
+
+We justify causal commutation of their real-time translates. We give the finite spatial
+interval argument because spatial locality does not follow from a mass spectrum. The
+free time-zero space is the Gaussian \(L^2\) space with line covariance \(1/(2\omega)\).
+Its free semigroup \(e^{-tH_0}\) is the Gaussian conditional expectation with
+one-particle contraction \(e^{-t\omega}\), by the line covariance and Gaussian
+conditioning. We use the elementary Gaussian hypercontractivity inequality for this
+semigroup, \(L^2\to L^{1+e^{2t}}\) contractively. Indeed on each chaos its action is the
+tensor power of \(e^{-t\omega}\). Factor off \(e^{-t}\) and use Gaussian
+hypercontractivity for the scalar Ornstein--Uhlenbeck semigroup and Jensen's inequality
+for the remaining contraction. The free time-zero Weyl algebra on a spatial open set is
+generated by exponentials of the field and of the canonical momentum smeared there. We
+use its weak operator closure. These algebras commute for disjoint supports by the
+canonical commutation relations. Free evolution enlarges the supports by at most the
+elapsed absolute time, by the finite propagation speed of the Klein--Gordon equation for
+the two Cauchy data. Equivalently one can obtain these facts by the free symmetric
+tensor realization of the Gaussian space, identifying the first chaos by \(\widehat
+h/\sqrt{2\omega}\), with Fourier measure \(dp/(2\pi)\).
+
+On a fixed finite spatial interval \(J\) put
+\[
+ V_J=\frac{g}{24}\int_J {:X_0(x)^4:}_1 dx
+\]
+as a multiplication operator. This exists in every finite free moment and its negative
+part has all fixed exponential moments. The proof of~\eqref{eq:cell} applies in one
+dimension on this fixed interval since the equal-time covariance has the same
+logarithmic singularity. In the squared mollification error the near-diagonal volume is
+now \(O(e^{-h/2})\), still exponential in the scale parameter. The integral of \(V_J\)
+over a time interval equals the corresponding bulk Wick integral. For example smooth in
+space, integrate the polynomial in time, then compare in free second moment using the
+powers of the covariance. Local log integrability and convergence of its mollifications
+give the equality. This also gives time continuity in finite Gaussian moments for the
+slice potential.
+
+For complex \(z\), \(\Re z=t\ge0\), sandwich the multiplier as
+\[
+ T_J(z)=e^{-zH_0/2}e^{-zV_J}e^{-zH_0/2}.
+\]
+As a form it defines a bounded operator with \(\|T_J(z)\|\le e^{C_J t}\) for \(0\le
+t\le1\). For \(t>0\) the two free ends map \(L^2\) to \(L^{1+e^t}\) contractively. Use
+Hölder with middle exponent \(p=(1+e^t)/(e^t-1)\). Then \(pt\) is bounded and \(1/p\le
+Ct\). The negative exponential bound proves the assertion. On the imaginary axis the
+factors are unitary. The forms are holomorphic in the open half-plane and weakly
+continuous up to its imaginary edge. One justification is to cut the multiplier at
+finite values of \(|V_J|\), use the same Hölder bound on compact subsets of the open
+half-plane with the tail indicator in its middle norm, and approximate boundary pairings
+on finite chaoses where free evolution is continuous in every finite Gaussian moment.
+Negative exponential integrability gives convergence there. The norm bound tending to
+one and unitarity on the boundary also give strong boundary continuity.
+
+For real \(t>0\) the symmetric products \(T_J(t/n)^n\) converge strongly to a
+self-adjoint semigroup \(S_J(t)\). In the free stationary Gaussian time process they
+give conditional expectations given the initial field of the terminal input times the
+exponential of the negative midpoint sum for \(\int_0^t V_J(s)ds\). This follows by
+successive Gaussian conditioning. The sums converge in every fixed finite moment by time
+continuity. Their negative exponentials are uniformly bounded in every fixed finite
+moment by Jensen applied to the time average and the slice negative exponential bound.
+Thus the conditional expectations converge in \(L^2\) for bounded terminal inputs, then
+by uniform boundedness for all inputs. The Markov property gives the semigroup law, and
+the same estimates as \(t\downarrow0\) give strong continuity. Write
+\(S_J(t)=e^{-tH_J}\) with \(H_J\) self-adjoint bounded below. This proof needs no
+operator-core assertion for \(H_0+V_J\).
+
+We detail the real-time passage used twice here. The products \(T_J(z/n)^n\) are locally
+uniformly bounded up to the imaginary edge for large \(n\), and converge weakly in the
+interior to \(e^{-zH_J}\) by scalar normal families and uniqueness from the real
+interval. Boundary matrix elements converge as distributions in the imaginary argument.
+In fact moving a compact smooth test a distance \(\epsilon\) into the right half-plane
+changes its pairing by at most \(C\epsilon\|\varphi'\|_1\), by the Cauchy--Riemann
+equation and integration by parts. The same argument works for products of half-planes
+one variable at a time. On the imaginary axis the approximants and the limit are
+unitary, so convergence on a fixed input is strong in local \(L^2\) of time. Expand the
+squared difference, and in the cross term approximate the continuous limiting vector by
+finite sums of fixed vectors times smooth functions. Uniform bounds permit the
+approximation. The same reasoning works for adjoints at opposite times and for
+continuous time-dependent inputs.
+
+Conjugation by \(e^{isV_J}\) preserves the free time-zero algebra on every spatial open
+set. It fixes the field multipliers. A momentum Weyl operator translates the line field
+by its real test, so the extra phase is the exponential of the difference of the two
+potentials. The Wick binomial formula makes this a measurable function of the field in
+the test support, by local mollification inside the open set. This is a bounded member
+of the local multiplication algebra. Hence the imaginary-axis products conjugate a local
+observable into the algebra with support enlarged by at most \(|s|\), step by step.
+Commutation with \(M(h')\) follows for distance strictly greater than \(|s|\). The
+strong local \(L^2\) convergence just proved passes this commutation to
+\(e^{isH_J}M(h)e^{-isH_J}\), first almost everywhere and then everywhere by strong
+continuity. Spatial translation invariance of the finite interval was not used.
+
+For the spatial limit set \(e_J=\inf\sigma(H_J)\) and define
+\(u_{J,T}=S_J(T)1/\|S_J(T)1\|\).
+The lower edge of the spectral measure of the constant function \(1\) is \(e_J\). For
+bounded inputs \(v\),
+positivity preservation gives
+\(\langle v,S_J(t)v\rangle\le\|v\|_\infty^2\langle 1,S_J(t)1\rangle\).
+Compare exponential rates and use density of bounded inputs. Exponential tilting then
+concentrates the spectral measure of \(H_J-e_J\) in \(u_{J,T}\) at zero as
+\(T\to\infty\). In particular one can choose increasing \(J\) exhausting space and
+\(T=T_J\to\infty\) so both real and imaginary time evolutions by the shifted operator
+fix \(u_{J,T}\) up to a norm tending to zero, uniformly for bounded times (nonnegative
+Euclidean times).
+
+For fixed Euclidean gaps with sum \(t\), the string in this vector with semigroups of
+\(H_J-e_J\) equals the normalized expectation in \(J\times[-T,T+t]\) times
+\[
+      e^{t e_J}\langle 1,S_J(2T+t)1\rangle/
+                           \langle 1,S_J(2T)1\rangle .
+\]
+The factor tends to one by concentration. The expectation converges by~\eqref{eq:local}
+and the slice identification. Since the shifted semigroups are contractions in the right
+half-plane, the normal family and boundary test argument above gives distributional
+convergence of real-time strings, for every ordering. In absolute real times the common
+initial or final translation acting on the reference vector can be dropped with a
+vanishing error by approximate invariance. The passage from gaps and a base time to
+absolute times is linear and invertible. Thus the commutator vanishes between arbitrary
+vacuum words in the limit whenever the two supports are spacelike separated. The
+limiting functions are continuous, so distributional vanishing suffices.
+
+Finally such words are total. Their closed span is invariant under the unitaries
+\(M(h)\) and their inverses, real-time translations in both directions, hence also the
+positive-time semigroup by spectral calculus. It contains all separated Euclidean
+strings of line exponentials. Differentiating them at zero smear strength in reflection
+norm gives line polynomials by~\eqref{eq:local}. Time Riemann sums give the smooth bulk
+polynomials by the free covariance and local estimates. This proves cyclicity. We have
+proved locality for the algebra generated by bounded translates of time-zero
+exponentials. Translations act strongly continuously on the Hilbert space, and smearing
+bounded observables in spacetime with Schwartz functions gives norm smooth translates.
+
+\subsection{The Haag--Ruelle isometries}\label{sec:C.2}
+
+Use ordinary Minkowski translations \(\alpha_{t,x}\) by \(e^{itH-ixP_{\mathrm{sp}}}\) and
+write \(\Omega\) for the vacuum, \(\mu\) for the uncut light mass and
+\(\omega_\mu(p)=\sqrt{p^2+\mu^2}\). The shell space is \(L^2(dp)\) after flattening its
+translation measure. By part~1, \eqref{eq:form} and Appendix~\ref{sec:B} the vacuum is
+unique, the shell is isolated and all other nonvacuum masses are at least
+\(\sqrt{3.84}\). The shell has multiplicity one.
+
+For a compact patch of this shell choose a bounded local observable and smear its
+translations with a Schwartz function whose smooth Fourier transform has compact support
+in a sufficiently small tube around the patch. Call the resulting operator
+\(A_i=B_i^*\), and choose the sign giving this positive transfer for \(A_i\). By the
+spectral transfer rule, such a smeared operator has zero matrix elements between
+spectral sets whose difference misses the Fourier support. This rule follows by
+inserting the joint spectral resolution, or first using separated boxes and Fourier
+inversion, then exhausting by boxes. Thus \(A_i\Omega\) has only the chosen shell
+component \(a_i(p)\), and \(B_i\) lowers energy by at least some \(\delta>0\). Each
+transfer of \(A_i\) can be taken future timelike of invariant mass \(>\mu/2\). In
+particular
+\begin{equation}\label{eq:lowering}
+ B_i\mathcal H_{\mathrm{light}}\subset\mathbb C\Omega,\qquad B_i\Omega=0.
+\end{equation}
+Indeed a future momentum of mass \(\mu\) cannot be a sum of a future momentum of mass at
+least \(\mu\) and such a transfer. The shell vectors \(a_i\) from these operators span
+densely on each open patch by cyclicity, since the Fourier cutoff can equal one on a
+compact subpatch. All local words used here are bounded in a bounded spacetime region.
+Truncating the Schwartz smear at radius \(R\) approximates the operator and each fixed
+translation derivative in norm with error \(O(R^{-k})\) for every \(k\). Combined with
+locality this gives rapid decay of equal-time commutators in spatial separation.
+
+For an energy cap \(E\), write \(\Pi_E=1_{[0,E]}(H)\)
+and \(B(x)=\alpha_{0,x}(B_i)\). Then
+\begin{equation}\label{eq:detectorbound}
+ \int_{\mathbb R}\|B(x)\psi\|^2 dx\le C_E\|\psi\|^2,\qquad
+ \psi=\Pi_E\psi.
+\end{equation}
+First integrate over a bounded interval, writing \(Q_0=\int B(x)^* B(x)dx\). Expand
+\(\|Q_0\psi\|^2\) and commute \(B(x)\) through \(B(y)^*\). The commutator term is
+bounded by \(c\langle\psi,Q_0\psi\rangle\), \(c=\int\|[B(x),B(0)^*]\|dx<\infty\), by
+convolution. The other term is the integral of the pairing of \(B(y)B(x)\psi\) with
+\(B(x)B(y)\psi\). Cauchy--Schwarz and the estimate at \(E-\delta\) bound it by
+\(C_{E-\delta}\langle\psi,Q_0\psi\rangle\). Since
+\(\langle\psi,Q_0\psi\rangle^2\le\|\psi\|^2\|Q_0\psi\|^2\), induction starting with a
+negative cap gives \eqref{eq:detectorbound}, uniformly in the interval. By time
+covariance the same holds at every time. On the shell, \eqref{eq:lowering} and Fourier
+Plancherel give \(2\pi\|\overline a_i\psi\|_2^2\) on the left. Thus \(a_i\) is bounded,
+using a cap containing its compact support. By duality and the bounded upper transfer,
+\(A_i(t,x)=\alpha_{t,x}(A_i)\) integrated against an \(L^2(dx)\) coefficient of norm one
+has uniformly bounded action on any fixed energy cap. Indeed its output is in a larger
+fixed cap where \eqref{eq:detectorbound} applies to the test bra.
+
+For \(f\in C_c^\infty\) set
+\[
+ f_t(x)=(2\pi)^{-1/2}\int e^{ipx-it\omega_\mu(p)} f(p)dp,\qquad
+ A_{i,t}(f)=\int f_t(x) A_i(t,x)\,dx .
+\]
+Its vacuum vector is exactly \(\sqrt{2\pi}\, f a_i\), independent of \(t\). For two
+packets with disjoint compact velocity supports, \(A_{1,t}(f_1)A_{2,t}(f_2)\Omega\) has
+limits at both infinities. Outside a slightly enlarged velocity cone the packet and its
+time derivative have rapidly decreasing \(L^1\) tails by integration by parts in \(p\),
+using \(|x-t\omega_\mu'(p)|\ge c(|x|+|t|)\) there. Their full \(L^1\) norms grow at most
+polynomially. Inside the cones the translated observables and their derivatives commute
+up to \(O(|t|^{-k})\) for every \(k\), including after integration. In differentiating
+the product, the time derivative on the right kills the vacuum, and that on the left can
+be commuted to the right with integrable error. The strong limits therefore exist.
+
+In one rectangle of disjoint velocity intervals the limits give an isometry on the
+tensor product of the two shell patches, identified with the normalized symmetric pair
+there. In the Gram pairing commute the first-patch adjoint past the operators of the
+second patch when needed. Its action on a single particle is scalar vacuum
+by~\eqref{eq:lowering}, and the resulting Gram entry is the product of the two
+one-particle pairings. The limits thus depend only on the vacuum packets. Smooth
+multiples of the \(a_i\) span densely there. Translation intertwining follows by
+shifting \(t,x\) in the integral, which multiplies \(f(p)\) by the one-particle
+translation phase. Interchanging the two factors changes the limit by zero.
+
+These local isometries agree on subrectangles by the same Gram calculation with common
+sources and density of smooth packets restricted to the smaller intervals. They patch to
+pair wave maps \(W_\pm^{(2)}\). More explicitly, order the two momenta, subdivide into
+disjoint open rectangles up to null boundaries, and take the orthogonal sum. Different
+rectangles have disjoint joint spectral images because the sum of two on-shell momenta
+determines the unordered pair uniquely in one space dimension. Their images are
+orthogonal by intertwining. Refinement gives the same isometry, and the coincidence
+diagonal has zero pair measure. These are the Haag--Ruelle limits from local
+observables. In particular the premise about isometries in Section~\ref{sec:7} holds.
+Applying the multiplicity argument there to the full band gives
+\begin{equation}\label{eq:range}
+ \mathbf1_I(H^2-P_{\mathrm{sp}}^2)
+    = W_\pm^{(2)}\,\mathbf1_I(K_{\mathrm{pair}}^{\mathrm{free}})\,W_\pm^{(2)*}.
+\end{equation}
+We next compute the detector limits and determine the closed span of their ranges.
+
+\subsection{Detector ranges on the band}\label{sec:C.3}
+
+For two such lowering operators \(B_1,B_2\), choose disjoint compact velocity
+neighborhoods and \(0\le h_i\le1\) smooth supported there, equal to one near the
+velocities of the momentum supports of \(a_i\). Use the two positive detectors
+\begin{equation}\label{eq:detectors}
+ C_{i,t}=\int h_i(x/t)\,\alpha_{t,x}(B_i^*B_i)\,dx,\qquad
+                     D_t=C_{1,t}C_{2,t}.
+\end{equation}
+Take \(t\ne0\). The operators are uniformly bounded on each energy cap
+by~\eqref{eq:detectorbound} and Cauchy--Schwarz on the two legs, with a fixed
+enlargement of the cap from the compact transfer. Their commutator tends rapidly to zero
+by spatial separation and the \(O(|t|)\) length of each integration interval.
+
+Restrict \eqref{eq:range} first to a compact interval
+\(a\in[a_-,a_+]\subset(0,\infty)\). On this interval \(H\le a_++7/(4a_-)\). The strong
+limits of \(D_t\) on the restricted subspace exist as \(t\to\pm\infty\). In the
+representation \(W_\pm^{(2)}\) they are multiplication by
+\begin{equation}\label{eq:multiplier}
+ (2\pi)^2\left(
+     |a_1(p_1)|^2 |a_2(p_2)|^2+
+     |a_1(p_2)|^2 |a_2(p_1)|^2\right).
+\end{equation}
+We give details to fix the norm topology. Subdivide compact smooth test packets into
+sufficiently small separated velocity intervals. Each interval can be chosen to meet at
+most one detector support, with positive distance to the other. If either detector
+misses both packets, commute it through the product to the vacuum, reversing detector
+order first if needed. The result tends to zero. Otherwise a different detector meets
+each packet. Relabel them in that order. By the uniform energy bounds we can replace a
+scattering vector by its defining product at time \(t\) with norm error tending to zero.
+All such approximants lie in a fixed energy cap by the compact transfers.
+
+On a single light vector \(\psi_i\) the action is exactly a creation integral of
+\(B_i^*(t,x)\) against
+\[
+ h_i(x/t)(2\pi)^{1/2}
+               \big(\overline{a_i}\psi_i\big)_t(x)
+\]
+by~\eqref{eq:lowering}. The notation on the right uses the packet transform above.
+Removing \(h_i\) in this coefficient costs \(o(1)\) in \(L^2(dx)\). For smooth momentum
+data supported where \(h_i(\omega_\mu')=1\) on a neighborhood this follows by the same
+nonstationary phase estimate. Approximation in \(L^2\) and Plancherel suffice for the
+actual coefficient, supported on the compact support of \(a_i\). Its resulting vacuum
+vector is \(2\pi |a_i|^2\psi_i\).
+
+For two packets first commute \(C_{2,t}\) past the other packet operator. Replace its
+action on the second vacuum packet by the exact creation integral with \(h_2\) still in
+place. This integral can be commuted past the first packet and \(C_{1,t}\), since its
+spatial support is inside the second detector region and its coefficient has \(L^1\)
+norm at most \(C|t|^{1/2}\) by Cauchy--Schwarz. The commutator errors tend to zero even
+with the polynomial costs of the other factors. Apply the single-vector identity to the
+first packet. Now remove both \(h_i\) in the coefficients using the uniform creation
+bound from~\eqref{eq:detectorbound}, then approximate by smooth disjoint packets in the
+same detector neighborhoods. The pair wave limit gives \eqref{eq:multiplier}. The proof
+is identical for \(t<0\) with velocities defined by \(x/t\). Uniform bounds on the cap
+and~\eqref{eq:range} extend this calculation to \emph{all} vectors of the indicated
+joint subspace, including arbitrary superpositions. For density one may first use
+rectangles compactly contained in the joint band. Its boundary has measure zero for
+\(d\rho(a)\,dE\) by absolute continuity of \(d\rho\) and part~4 of
+Theorem~\ref{thm:band}. For any compact subset of the longitudinal interval, restrict
+the resulting multiplier \eqref{eq:multiplier} by the characteristic function of that
+subset. The multiplier commutes with this restriction and the same energy bound applies.
+
+For each sign let \(\mathfrak{D}_\pm\) be the family of limits of \(D_t\)
+on the band, varying the detector data in~\eqref{eq:detectors} and the
+compact interval of positive longitudinal momentum.
+On each pair of disjoint open momentum patches take a
+countable dense list of shell vectors obtainable by the transfers of Appendix~\ref{sec:C.2}, with
+supports compact in the patches. Their nonzero sets cover each patch up to null sets by
+density. The products in~\eqref{eq:multiplier} cover almost every unordered pair by a
+countable choice of disjoint rational intervals. A vector orthogonal to every range must
+vanish on all these sets. Exhausting the positive axis by compact intervals and
+using~\eqref{eq:range} gives, for each sign,
+\[
+ \overline{\operatorname{span}}\!
+   \bigcup_{D\in\mathfrak{D}_\pm}\operatorname{Ran}D
+ = W_\pm^{(2)}\,\mathbf{1}_I(K_{\mathrm{pair}}^{\mathrm{free}})
+     \mathcal H_{\mathrm{pair}}^{\mathrm{free}}
+ = \mathbf{1}_I(H^2-P_{\mathrm{sp}}^2)\mathcal H .
+\]
+Here \(\mathcal H_{\mathrm{pair}}^{\mathrm{free}}\) is the symmetric space of two
+free particles of mass \(\mu\). The strong limits are taken on compact
+longitudinal intervals before forming the closed span. This completes the
+proof of Corollary~\ref{cor:band}.
+
+\section*{AI disclosure}
+\addcontentsline{toc}{section}{AI disclosure}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\bibitem{AH}
+H.~Araki and R.~Haag,
+\href{https://doi.org/10.1007/BF01645754}{Collision cross sections in terms of local observables},
+\emph{Commun. Math. Phys.} \textbf{4} (1967), 77--91.
+
+\bibitem{DGpair}
+W.~Dybalski and C.~Gérard,
+\href{https://doi.org/10.1007/s00220-013-1831-x}{Towards asymptotic completeness of two-particle scattering in local relativistic QFT},
+\emph{Commun. Math. Phys.} \textbf{326} (2014), 81--109.
+
+\bibitem{DGcriterion}
+W.~Dybalski and C.~Gérard,
+\href{https://doi.org/10.1007/s00220-014-2069-y}{A criterion for asymptotic completeness in local relativistic QFT},
+\emph{Commun. Math. Phys.} \textbf{332} (2014), 1167--1202.
+
+\bibitem{Haag}
+R.~Haag,
+\href{https://doi.org/10.1103/PhysRev.112.669}{Quantum field theories with composite particles and asymptotic conditions},
+\emph{Phys. Rev.} \textbf{112} (1958), 669--673.
+
+\bibitem{Ruelle}
+D.~Ruelle,
+\href{https://doi.org/10.5169/seals-113272}{On the asymptotic condition in quantum field theory},
+\emph{Helv. Phys. Acta} \textbf{35} (1962), 147--163.
+
+\bibitem{SZ}
+T.~Spencer and F.~Zirilli,
+\href{https://doi.org/10.1007/BF01608631}{Scattering states and bound states in \(\lambda\mathcal P(\phi)_2\)},
+\emph{Commun. Math. Phys.} \textbf{49} (1976), 1--16.
+\end{thebibliography}
+
+\end{document}

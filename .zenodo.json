@@ -1,0 +1,30 @@
+{
+  "title": "Limiting absorption and cutoff removal in light-front φ⁴₂ — Simple two-particle spectrum and Euclidean Haag–Ruelle band equivalence",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "version": "1.0.0",
+  "publication_date": "2026-12-28",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p>For weak positive coupling 0 &lt; g &lt; g₀ in 1+1-dimensional light-front φ⁴₂ theory, we prove a weighted limiting absorption principle for the two-particle compression of the mass-squared resolvent. In reference mass-one units the band 5 ≤ H² − P<sub>sp</sub>² ≤ 7 satisfies 2μ &lt; √5 &lt; √7 &lt; 3μ. The spectrum in each longitudinal fiber on the band is purely absolutely continuous with multiplicity one.</p><p>At fixed mass coefficient, the Fock degree cap N and smooth longitudinal cutoff Λ can be removed uniformly up to either real boundary with weighted operator-norm error bounded by C exp[−c min(√N, √(log Λ))]. Longitudinal momenta remain continuous.</p><p>For the uncut Euclidean vacuum, harmonic zero modes yield the exact mass coefficient b = 1 + g c(g)/2, with c(g) the reference Wick-square expectation and no independent zero-mode degree of freedom. The incoming and outgoing Haag–Ruelle two-particle ranges each equal the band. The two-detector limits on compact positive longitudinal intervals have jointly dense ranges for each time direction. All-energy asymptotic completeness remains open.</p>",
+  "keywords": [
+    "light-front quantization",
+    "quartic scalar field",
+    "limiting absorption principle",
+    "cutoff removal",
+    "spectral multiplicity",
+    "Haag–Ruelle scattering",
+    "Araki–Haag detectors"
+  ],
+  "language": "eng"
+}
